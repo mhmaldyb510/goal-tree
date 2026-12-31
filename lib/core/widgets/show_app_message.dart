@@ -6,15 +6,18 @@ import 'app_message_content.dart';
 
 const appMessageDuration = Duration(seconds: 6);
 
-/// Shows a short message above the tab bar, with an Undo button when the change
-/// can be taken back.
+/// Shows a short message above the bottom bar, with an Undo button when the
+/// change can be taken back.
+///
+/// Takes the messenger, not a context, so it still works when the row that was
+/// tapped has gone by the time the change is saved.
 void showAppMessage(
-  BuildContext context,
+  ScaffoldMessengerState messenger,
   String text, {
   bool isSuccess = false,
   VoidCallback? onUndo,
 }) {
-  ScaffoldMessenger.of(context)
+  messenger
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
@@ -25,7 +28,7 @@ void showAppMessage(
         action: onUndo == null
             ? null
             : SnackBarAction(
-                label: context.tr(LocaleKeys.undo),
+                label: messenger.context.tr(LocaleKeys.undo),
                 onPressed: onUndo,
               ),
       ),

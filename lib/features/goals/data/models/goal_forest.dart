@@ -42,6 +42,8 @@ class GoalForest {
       ? [for (final child in childrenOf(id)) ...leavesOf(child.id)]
       : [node(id)];
 
+  GoalNode goalOf(String id) => lineageOf(id).last;
+
   /// The node and its parents, ending at the goal.
   Iterable<GoalNode> lineageOf(String id) sync* {
     for (GoalNode? n = find(id); n != null;) {
