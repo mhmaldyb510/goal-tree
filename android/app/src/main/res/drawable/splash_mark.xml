@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo on the launch screen before Android 12. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <group android:translateX="0">
+        <path
+            android:pathData="M46.32,10.64A21,21 0,1 0,20.87 43.81M32,59V36Q32,26 42,26H53A21,21 0,0 1,43.13 43.81"
+            android:strokeColor="@color/brand_navy"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="7.5" />
+    </group>
+</vector>
