@@ -1,4 +1,4 @@
-package com.example.goal_tree
+package com.eldeeb.goal_tree
 
 import io.flutter.embedding.android.FlutterActivity
 
