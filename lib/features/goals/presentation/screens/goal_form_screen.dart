@@ -120,10 +120,13 @@ class _GoalFormScreenState extends State<GoalFormScreen> {
     final state = context.read<GoalsCubit>().state;
     if (state is! GoalsLoaded) return;
     final goalId = state.forest.goalOf(node.id).id;
+    final treeView = context.read<TreeViewCubit>();
 
     await deleteWithUndo(context, node.id, title: node.title);
     router.go(AppRoutes.goals);
     if (node.parentId case final parent?) {
+      // Open where it was, so the gap, or the step brought back, can be seen.
+      treeView.unfold([parent]);
       router.push(AppRoutes.tree(goalId, select: parent));
     }
   }
