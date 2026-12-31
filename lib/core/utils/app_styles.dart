@@ -43,3 +43,24 @@ abstract final class AppStyles {
     );
   }
 }
+
+/// Variations on the base styles.
+extension AppTextVariants on TextTheme {
+  /// Names, figures and links that stand out from body text.
+  TextStyle get bodyStrong => bodyLarge!.copyWith(fontWeight: FontWeight.w600);
+
+  /// One option in a row of choices.
+  TextStyle get choice => labelLarge!.copyWith(fontWeight: FontWeight.w600);
+
+  /// A quiet remark after a field's label.
+  TextStyle get labelNote => const TextStyle(fontWeight: FontWeight.w400);
+
+  /// The goal's card when the tree grows sideways.
+  TextStyle get treeRootAcross => titleLarge!.copyWith(fontSize: 16);
+
+  /// The line under the goal's title in the tree.
+  TextStyle get cardNote => labelMedium!.copyWith(height: 1.2);
+
+  /// The quiet warning under a card's title.
+  TextStyle get cardWarning => labelMedium!.copyWith(fontSize: 13, height: 1.2);
+}

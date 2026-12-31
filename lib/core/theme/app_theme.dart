@@ -15,6 +15,16 @@ ThemeData buildAppTheme(
       : Brightness.dark;
   final textTheme = AppStyles.textTheme(ink: p.ink, isArabic: isArabic);
 
+  final rounded = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(12),
+  );
+  OutlineInputBorder fieldBorder(Color color) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: color, width: 1.5),
+  );
+  const buttonSize = Size(48, 48);
+  const buttonPadding = EdgeInsets.symmetric(horizontal: 22);
+
   return ThemeData(
     brightness: brightness,
     scaffoldBackgroundColor: p.bg,
@@ -33,6 +43,55 @@ ThemeData buildAppTheme(
     ),
     textTheme: textTheme,
     extensions: [p],
+    splashFactory: InkRipple.splashFactory,
+    sliderTheme: SliderThemeData(
+      activeTrackColor: p.link,
+      inactiveTrackColor: p.sheet,
+      thumbColor: p.link,
+      trackHeight: 6,
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: p.link),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: p.sheet,
+      isDense: true,
+      contentPadding: const EdgeInsets.all(14),
+      hintStyle: textTheme.bodyLarge!.copyWith(color: p.muted),
+      enabledBorder: fieldBorder(p.border),
+      focusedBorder: fieldBorder(p.link),
+      errorBorder: fieldBorder(p.err),
+      focusedErrorBorder: fieldBorder(p.err),
+      errorStyle: textTheme.labelMedium!.copyWith(color: p.err),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: p.fill,
+        foregroundColor: p.onFill,
+        textStyle: textTheme.labelLarge,
+        minimumSize: buttonSize,
+        padding: buttonPadding,
+        shape: rounded,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: p.ink,
+        textStyle: textTheme.labelLarge,
+        minimumSize: buttonSize,
+        padding: buttonPadding,
+        shape: rounded,
+        side: BorderSide(color: p.border, width: 1.5),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: p.link,
+        textStyle: textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w600),
+        minimumSize: const Size(44, 44),
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        shape: rounded,
+      ),
+    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: p.toast,

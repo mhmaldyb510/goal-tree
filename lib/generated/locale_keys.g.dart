@@ -472,6 +472,7 @@ abstract class LocaleKeys {
   static const tree_view = 'tree_view';
   static const trial_ends_date_you_wont_be_charged_befo =
       'trial_ends_date_you_wont_be_charged_befo';
+  static const try_again = 'try_again';
   static const try_free_for_7_days = 'try_free_for_7_days';
   static const try_one_small_step = 'try_one_small_step';
   static const turn_my_notes_into_a_tree = 'turn_my_notes_into_a_tree';
@@ -543,6 +544,8 @@ abstract class LocaleKeys {
   static const your_answers_to_its_questions = 'your_answers_to_its_questions';
   static const your_goals_arent_used_to_train_ai_models =
       'your_goals_arent_used_to_train_ai_models';
+  static const your_goals_could_not_be_loaded =
+      'your_goals_could_not_be_loaded';
   static const your_name_email_and_account = 'your_name_email_and_account';
   static const your_notes = 'your_notes';
   static const your_notes_and_links = 'your_notes_and_links';

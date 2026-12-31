@@ -73,6 +73,16 @@ void main() {
     expect(forest.childrenOf('eng').last.id, step.id);
   });
 
+  test('the first step under another takes over its progress', () async {
+    final (repository, _) = _repository();
+
+    await repository.create(title: 'Listen', parentId: 'speak');
+    await repository.create(title: 'Talk', parentId: 'speak');
+
+    final forest = await repository.getForest();
+    expect(forest.childrenOf('speak').map((n) => n.progress), [30, 0]);
+  });
+
   test('a blank title is refused', () async {
     final (repository, _) = _repository(nodes: []);
 
@@ -89,7 +99,7 @@ void main() {
     expect(after.reminder!.hour, 7);
     expect(after.lastActivityAt, before.lastActivityAt);
 
-    await repository.update(after.copyWith(title: 'Her story'));
+    await repository.edit('book', (n) => n.copyWith(title: 'Her story'));
     after = (await repository.getForest()).node('book');
     expect(after.title, 'Her story');
     expect(after.lastActivityAt, _now);

@@ -16,6 +16,8 @@ class NodeRepository {
   Future<GoalForest> getForest() async => _forest(await _source.getNodes());
 
   /// Adds a goal, or a step under [parentId]. A new goal gets a daily reminder.
+  /// The first step under another takes over its progress, so breaking a step
+  /// down does not lose what was done.
   Future<GoalNode> create({
     required String title,
     String? parentId,
@@ -27,10 +29,18 @@ class NodeRepository {
     if (title.trim().isEmpty) {
       throw ArgumentError.value(title, 'title', 'is empty');
     }
-    final now = _now();
     final isGoal = parentId == null;
+    var carried = 0;
+    if (parentId != null) {
+      final forest = await getForest();
+      if (!forest.hasChildren(parentId)) {
+        carried = forest.node(parentId).progress;
+      }
+    }
+    final now = _now();
     final node = GoalNode(
       id: _source.newId(),
+      progress: carried,
       parentId: parentId,
       title: title.trim(),
       why: isGoal ? why.trim() : '',
@@ -45,9 +55,12 @@ class NodeRepository {
     return node;
   }
 
-  /// Saves an edit, which counts as activity.
-  Future<void> update(GoalNode node) =>
-      _source.save([node.copyWith(lastActivityAt: _now())]);
+  /// Changes a node, which counts as activity. The change is applied to what
+  /// is stored now, so it cannot undo an edit made in the meantime.
+  Future<void> edit(String id, GoalNode Function(GoalNode) change) async {
+    final node = (await getForest()).node(id);
+    await _source.save([change(node).copyWith(lastActivityAt: _now())]);
+  }
 
   /// Changing a reminder is not progress, so the branch stays as quiet as it
   /// was.

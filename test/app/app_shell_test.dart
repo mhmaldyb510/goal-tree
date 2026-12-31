@@ -4,21 +4,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:goal_tree/core/theme/app_palette.dart';
 import 'package:goal_tree/core/utils/app_colors.dart';
 import 'package:goal_tree/core/utils/app_locales.dart';
-import 'package:goal_tree/core/widgets/app_shell.dart';
+import 'package:goal_tree/app/app_shell.dart';
 import 'package:goal_tree/core/widgets/app_tab_bar_item.dart';
-import 'package:goal_tree/core/widgets/screen_header.dart';
+import 'package:goal_tree/core/widgets/brand_mark.dart';
 import 'package:goal_tree/features/goals/presentation/screens/goals_screen.dart';
 import 'package:goal_tree/features/reminders/presentation/screens/reminders_screen.dart';
 import 'package:goal_tree/features/settings/presentation/screens/settings_screen.dart';
+import 'package:goal_tree/features/settings/presentation/widgets/theme_toggle_button.dart';
 import 'package:goal_tree/generated/locale_keys.g.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/pump_app.dart';
 
 Finder _tab(int index) => find.byType(AppTabBarItem).at(index);
-
-Finder get _title =>
-    find.descendant(of: find.byType(ScreenHeader), matching: find.byType(Text));
 
 void main() {
   testWidgets('opens on Goals with three tabs', (tester) async {
@@ -50,7 +49,7 @@ void main() {
       tester.getCenter(_tab(0)).dx,
       lessThan(tester.getCenter(_tab(2)).dx),
     );
-    expect(tester.getTopLeft(_title).dx, 20);
+    expect(tester.getTopLeft(find.byType(BrandMark)).dx, 20);
 
     final context = tester.element(find.byType(AppShell));
     await loadAndSettle(tester, () => context.setLocale(AppLocales.arabic));
@@ -59,7 +58,7 @@ void main() {
       tester.getCenter(_tab(0)).dx,
       greaterThan(tester.getCenter(_tab(2)).dx),
     );
-    expect(tester.getTopRight(_title).dx, 360 - 20);
+    expect(tester.getTopRight(find.byType(BrandMark)).dx, 360 - 20);
     expect(find.text('الأهداف'), findsNWidgets(2));
     expect(find.text('Goals'), findsNothing);
   });
@@ -77,19 +76,54 @@ void main() {
     expect(quiet(100), 'متوقف منذ 100 يوم');
   });
 
-  testWidgets('follows the device dark mode', (tester) async {
+  Color background(WidgetTester tester) =>
+      Theme.of(tester.element(find.byType(AppShell))).scaffoldBackgroundColor;
+  Color paletteBg(PaletteMode mode) =>
+      AppPalette.fromSeed(AppColors.brand, mode).bg;
+
+  testWidgets('starts light, even on a dark phone', (tester) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     await pumpApp(tester);
 
-    final theme = Theme.of(tester.element(find.byType(AppShell)));
+    expect(background(tester), paletteBg(PaletteMode.light));
+  });
+
+  testWidgets('the header button switches theme and it is remembered', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+
+    await tester.tap(find.byType(ThemeToggleButton));
+    await tester.pumpAndSettle();
 
     final dark = AppPalette.fromSeed(AppColors.brand, PaletteMode.dark);
-
-    expect(theme.scaffoldBackgroundColor, dark.bg);
+    expect(background(tester), dark.bg);
     final bars = SystemChrome.latestStyle!;
     expect(bars.statusBarColor, const Color(AppColors.transparent));
     expect(bars.statusBarIconBrightness, Brightness.light);
     expect(bars.systemNavigationBarColor, dark.surface);
+    final stored = await SharedPreferences.getInstance();
+    expect(stored.getString('appearance.theme'), 'dark');
+
+    await tester.tap(find.byType(ThemeToggleButton));
+    await tester.pumpAndSettle();
+    expect(background(tester), paletteBg(PaletteMode.light));
+  });
+
+  testWidgets('Auto follows the phone, with the last dark theme', (
+    tester,
+  ) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    await pumpApp(
+      tester,
+      preferences: {
+        'appearance.theme': 'auto',
+        'appearance.lastDarkTheme': 'black',
+      },
+    );
+
+    expect(background(tester), paletteBg(PaletteMode.black));
   });
 }

@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:goal_tree/core/widgets/app_shell.dart';
+import 'package:goal_tree/app/app_shell.dart';
 import 'package:goal_tree/core/widgets/app_tab_bar.dart';
 import 'package:goal_tree/core/widgets/show_app_message.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../support/pump_app.dart';
 
@@ -11,7 +12,7 @@ void main() {
     var undone = 0;
 
     showAppMessage(
-      tester.element(find.byType(AppShell)),
+      ScaffoldMessenger.of(tester.element(find.byType(AppShell))),
       'Step deleted',
       onUndo: () => undone++,
     );
@@ -32,7 +33,7 @@ void main() {
     await pumpApp(tester);
 
     showAppMessage(
-      tester.element(find.byType(AppShell)),
+      ScaffoldMessenger.of(tester.element(find.byType(AppShell))),
       'Step deleted',
       onUndo: () {},
     );
