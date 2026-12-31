@@ -132,6 +132,18 @@ void main() {
     expect((tester.getCenter(_card('eng')) - before).distance, lessThan(0.5));
   });
 
+  testWidgets('a deleted step leaves its place in view', (tester) async {
+    await pumpApp(tester, size: _wide);
+    await openPlace(tester, AppRoutes.editNode('speak'));
+
+    await _tap(tester, find.text('Delete this step'));
+    expect(_card('course'), findsOne);
+    expect(_card('speak'), findsNothing);
+
+    await _tap(tester, find.text('Undo'));
+    expect(_card('speak'), findsOne);
+  });
+
   testWidgets('the whole reason shows above the goal', (tester) async {
     await pumpApp(tester, size: _wide);
     await openPlace(tester, AppRoutes.tree('usa'));
