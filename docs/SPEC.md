@@ -1,6 +1,7 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** none. Next is T08. T01 stays open until the pull request.
+**Current task:** T12 waits for a try on a real phone. Next is T13, which needs U1. T01 stays open until the
+pull request.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
 rises from the steps up, and branches that go quiet are flagged.
@@ -17,7 +18,7 @@ rises from the steps up, and branches that go quiet are flagged.
 |---|---|---|
 | M1 Foundation | T01–T04 | 3 / 4 |
 | M2 Data and logic | T05–T07 | 3 / 3 |
-| M3 Main screens (mock data) | T08–T12 | 0 / 5 |
+| M3 Main screens (mock data) | T08–T12 | 4 / 5 |
 | M4 Firebase and accounts | T13–T17 | 0 / 5 |
 | M5 Settings and reminders | T18–T21 | 0 / 4 |
 | M6 Mermaid files | T22–T24 | 0 / 3 |
@@ -39,11 +40,10 @@ rises from the steps up, and branches that go quiet are flagged.
 - Consent wording: do not promise that nothing is kept (or use Vertex AI with zero data retention), and say
   "Notes and links saved on your steps" in the never-sent list.
 - Every AI call that costs money is counted or limited, including voice, photo and weekly review.
+- The first step added under another takes over its progress.
 
 ## Open questions
-| # | Question | Suggested answer | Needed by |
-|---|---|---|---|
-| Q10 | Only lowest-level steps count, as in the design. Adding a step under one that is 30% done shows it as 0%. | Give the new first step the old progress. | T09 |
+None right now.
 
 ## Your tasks (only you can do these)
 
@@ -99,21 +99,22 @@ ADB. Run the on-device tests with
   *Done when:* tests show no two cards overlap for the sample trees in each direction.
 
 ### M3 Main screens (mock data)
-- [ ] **T08 Goals screen.** `E2E` Theme toggle; large card for the first goal (tree drawing, reason, progress, quiet
+- [x] **T08 Goals screen.** `E2E` Theme toggle; large card for the first goal (tree drawing, reason, progress, quiet
   badge); other goals; empty state; "Up next" with checkboxes; quote with refresh; "Name a new goal" bar.
   *Done when:* it matches the design with 0, 1 and 3+ goals.
-- [ ] **T09 Goal and step form.** `E2E` New goal, add step, edit, delete. Title required; reason on goals only;
+- [x] **T09 Goal and step form.** `E2E` New goal, add step, edit, delete. Title required; reason on goals only;
   description and deadline optional; priority defaults to Medium. Delete removes all children, with Undo.
   *Done when:* create, edit, delete and undo work.
-- [ ] **T10 Step details.** `E2E` Path, description, progress (slider in steps of 10 on a step with no children), quiet
+- [x] **T10 Step details.** `E2E` Path, description, progress (slider in steps of 10 on a step with no children), quiet
   warning, child steps, deadline, priority, notes, links (add `https://` if missing), reason, main button.
   *Done when:* every field saves and parent progress updates.
-- [ ] **T11 Tree screen, drawing.** `E2E` Cards, connecting lines with progress, stalled style, reason above the goal,
+- [x] **T11 Tree screen, drawing.** `E2E` Cards, connecting lines with progress, stalled style, reason above the goal,
   bottom panel for the selected card (goal: add sub-goal, edit, export; step: done, add step, details).
   *Done when:* the sample trees match the design.
 - [ ] **T12 Tree screen, gestures.** `E2E` Drag, pinch zoom (0.3 to 1.6), fold one or all, fit, mini map when zoomed,
   grow down or sideways, "quiet branches" button that cycles through them.
   *Done when:* all work on a real phone, in both reading directions.
+  Built and passing on the emulator, with a simulated two-finger pinch. Not yet tried on a real phone.
 
 ### M4 Firebase and accounts (needs U1)
 - [ ] **T13 Firebase setup.** Configure the app, local emulator, security rules.
@@ -237,4 +238,7 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2026-12-31 | T02–T04 | Done. Tests and release build pass; checked on an Android 9 emulator in light, dark and Arabic. |
 | 2026-12-31 | T04 | Imports come from `material_ui`. `easy_localization` still uses the old Material, so only its own delegate is used. |
 | 2026-12-31 | T05–T07 | Done. Sample data, tree rules and layout match the design's own code (`test/fixtures/design_tree.json`). |
+| 2026-12-31 | T08–T12 | Built on sample data kept in memory, so changes are lost when the app restarts. Checked on the emulator (`integration_test/`). |
+| 2026-12-31 | T08–T12 | Icons are Material's, not the design's drawn ones. Export and everything AI or Plus is hidden. |
+| 2026-12-31 | T08 | The app now starts in the light theme, as the design does, instead of following the phone. |
 | 2026-12-31 | T14 | Note: a Firestore write completes only when the server has it, so do not await it in `NodeDataSource`. |
