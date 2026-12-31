@@ -123,7 +123,7 @@ Do not mix mock behavior into the production remote/local data source.
 * Never add hardcoded colors to the code. Any color you need to add must be defined in `lib/core/utils/app_colors.dart` and used from there.
 * Never add hardcoded text styles to the code. Any text style you need to add must be defined in `lib/core/utils/app_styles.dart` and used from there.
 * Never add hardcoded text strings to the UI. Any text you need to display must be added to the translation files in `assets/translations` and referenced accordingly.
-  After editing `assets/translations/{ar,en}.json`, run `localization_generator.bat` to regenerate `lib/generated/` and reference text through `LocaleKeys.*`. Do not force a locale; the app follows the device language.
+  After editing `assets/translations/{ar,en}.json`, run `localization_generator.bat` to regenerate `lib/generated/` and reference text through `LocaleKeys.*`. The app follows the device language; the only override is a language the person picks inside the app.
 * Never create more than one custom widget in the same file. Each file should contaions only one custom widget. So NO: 
 ```dart
 class WidgetA extends StatelessWidget {
