@@ -1,6 +1,6 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** none. Next is T05. T01 stays open until the pull request.
+**Current task:** none. Next is T08. T01 stays open until the pull request.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
 rises from the steps up, and branches that go quiet are flagged.
@@ -16,7 +16,7 @@ rises from the steps up, and branches that go quiet are flagged.
 | Milestone | Tasks | Done |
 |---|---|---|
 | M1 Foundation | T01–T04 | 3 / 4 |
-| M2 Data and logic | T05–T07 | 0 / 3 |
+| M2 Data and logic | T05–T07 | 3 / 3 |
 | M3 Main screens (mock data) | T08–T12 | 0 / 5 |
 | M4 Firebase and accounts | T13–T17 | 0 / 5 |
 | M5 Settings and reminders | T18–T21 | 0 / 4 |
@@ -39,6 +39,11 @@ rises from the steps up, and branches that go quiet are flagged.
 - Consent wording: do not promise that nothing is kept (or use Vertex AI with zero data retention), and say
   "Notes and links saved on your steps" in the never-sent list.
 - Every AI call that costs money is counted or limited, including voice, photo and weekly review.
+
+## Open questions
+| # | Question | Suggested answer | Needed by |
+|---|---|---|---|
+| Q10 | Only lowest-level steps count, as in the design. Adding a step under one that is 30% done shows it as 0%. | Give the new first step the old progress. | T09 |
 
 ## Your tasks (only you can do these)
 
@@ -84,12 +89,12 @@ ADB. Run the on-device tests with
   *Done when:* switching to Arabic mirrors the layout.
 
 ### M2 Data and logic (no Firebase needed)
-- [ ] **T05 Node model and mock data.** Model, data source interface, repository and a mock source seeded with
+- [x] **T05 Node model and mock data.** Model, data source interface, repository and a mock source seeded with
   the design's three sample goals, with loading, empty and error cases.
   *Done when:* repository tests pass against the mock.
-- [ ] **T06 Tree rules.** Progress, done, counts, quiet days, stalled and "Up next" (see [Rules](#rules)).
+- [x] **T06 Tree rules.** Progress, done, counts, quiet days, stalled and "Up next" (see [Rules](#rules)).
   Paused steps stay out of "Up next". *Done when:* each rule has unit tests.
-- [ ] **T07 Tree layout.** Port `layout()` and `curve()`: downward, sideways, right to left, folded branches.
+- [x] **T07 Tree layout.** Port `layout()` and `curve()`: downward, sideways, right to left, folded branches.
   Used by the tree screen and the small tree drawings.
   *Done when:* tests show no two cards overlap for the sample trees in each direction.
 
@@ -204,6 +209,7 @@ ADB. Run the on-device tests with
 Appearance and language settings are stored on the phone, so they work before sign-in.
 
 ### Rules
+- **Quiet days** count calendar days on the phone, not spans of 24 hours.
 - **Progress** of a node is the average of all its lowest-level steps.
 - **Done** means all its lowest-level steps are at 100.
 - **Mark done** sets all of them to 100; **mark not done** sets all to 0 (Undo restores).
@@ -230,3 +236,5 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2026-12-31 | — | Spec written. Scaffold committed on `rebuild`. |
 | 2026-12-31 | T02–T04 | Done. Tests and release build pass; checked on an Android 9 emulator in light, dark and Arabic. |
 | 2026-12-31 | T04 | Imports come from `material_ui`. `easy_localization` still uses the old Material, so only its own delegate is used. |
+| 2026-12-31 | T05–T07 | Done. Sample data, tree rules and layout match the design's own code (`test/fixtures/design_tree.json`). |
+| 2026-12-31 | T14 | Note: a Firestore write completes only when the server has it, so do not await it in `NodeDataSource`. |
