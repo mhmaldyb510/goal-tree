@@ -6,11 +6,16 @@ import 'package:go_router/go_router.dart';
 import 'package:goal_tree/app/app_localization.dart';
 import 'package:goal_tree/app/goal_tree_app.dart';
 import 'package:goal_tree/core/utils/app_locales.dart';
+import 'package:goal_tree/features/auth/data/datasources/auth_data_source.dart';
+import 'package:goal_tree/features/auth/data/datasources/auth_mock_data_source.dart';
 import 'package:goal_tree/features/goals/data/datasources/node_data_source.dart';
 import 'package:goal_tree/features/goals/data/datasources/node_mock_data_source.dart';
 import 'package:goal_tree/features/goals/data/datasources/node_sample_data.dart';
+import 'package:goal_tree/features/goals/data/datasources/sync_data_source.dart';
+import 'package:goal_tree/features/goals/data/datasources/sync_mock_data_source.dart';
 import 'package:goal_tree/features/goals/presentation/widgets/goals/goals_header.dart';
 import 'package:goal_tree/features/settings/data/datasources/appearance_prefs_data_source.dart';
+import 'package:goal_tree/features/settings/data/datasources/language_prefs_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 NodeMockDataSource sampleSource() =>
@@ -34,6 +39,9 @@ Future<void> pumpApp(
   WidgetTester tester, {
   Locale locale = AppLocales.english,
   NodeDataSource? nodes,
+  NodeDataSource Function(String userId)? nodesFor,
+  AuthDataSource? auth,
+  SyncDataSource? sync,
   Map<String, Object> preferences = const {},
   Size size = const Size(360, 780),
 }) async {
@@ -44,6 +52,8 @@ Future<void> pumpApp(
   SharedPreferences.setMockInitialValues(preferences);
   EasyLocalization.logger.enableBuildModes = [];
 
+  final source = nodes ?? sampleSource();
+
   await loadAndSettle(tester, () async {
     await EasyLocalization.ensureInitialized();
     final stored = await SharedPreferences.getInstance();
@@ -51,16 +61,32 @@ Future<void> pumpApp(
       AppLocalization(
         startLocale: locale,
         child: GoalTreeApp(
-          nodes: nodes ?? sampleSource(),
+          auth: auth ?? AuthMockDataSource.signedIn(),
+          nodesFor: nodesFor ?? (_) => source,
+          sync: sync ?? SyncMockDataSource(),
           appearance: AppearancePrefsDataSource(stored),
+          language: LanguagePrefsDataSource(stored),
         ),
       ),
     );
   });
+  // A busy machine can take longer to load the translations.
+  for (var tries = 0; tries < 50; tries++) {
+    if (find.byType(Navigator).evaluate().isNotEmpty) break;
+    await loadAndSettle(tester, () async {});
+  }
 }
 
 /// Opens a place in the app from the goals screen, as a tap on a link would.
 Future<void> openPlace(WidgetTester tester, String location) async {
   GoRouter.of(tester.element(find.byType(GoalsHeader))).push(location);
   await tester.pumpAndSettle();
+}
+
+/// Signing in or out reaches the app through streams it has listened to since
+/// [pumpApp], and those deliver only in real time.
+Future<void> settleAccounts(WidgetTester tester) async {
+  // Once for the event to arrive, and once for what it set off to finish.
+  await loadAndSettle(tester, () async {});
+  await loadAndSettle(tester, () async {});
 }

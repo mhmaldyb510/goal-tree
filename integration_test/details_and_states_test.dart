@@ -3,6 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:goal_tree/app/app_localization.dart';
 import 'package:goal_tree/app/goal_tree_app.dart';
+import 'package:goal_tree/features/auth/data/datasources/auth_mock_data_source.dart';
+import 'package:goal_tree/features/goals/data/datasources/sync_mock_data_source.dart';
+import 'package:goal_tree/features/settings/data/datasources/language_prefs_data_source.dart';
 import 'package:goal_tree/core/routing/app_routes.dart';
 import 'package:goal_tree/core/utils/app_locales.dart';
 import 'package:goal_tree/features/goals/data/datasources/node_data_source.dart';
@@ -27,8 +30,13 @@ void main() {
       AppLocalization(
         startLocale: AppLocales.english,
         child: GoalTreeApp(
-          nodes: nodes,
+          auth: AuthMockDataSource.signedIn(),
+          nodesFor: (_) => nodes,
+          sync: SyncMockDataSource(),
           appearance: AppearancePrefsDataSource(
+            await SharedPreferences.getInstance(),
+          ),
+          language: LanguagePrefsDataSource(
             await SharedPreferences.getInstance(),
           ),
         ),
