@@ -1,6 +1,6 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** T01. Everything is done except seeing CI pass on a pull request.
+**Current task:** none. Next is T05. T01 stays open until the pull request.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
 rises from the steps up, and branches that go quiet are flagged.
@@ -71,7 +71,8 @@ ADB. Run the on-device tests with
 - [ ] **T01 Project setup.** `E2E` Remove the counter app. Create `lib/core/` and `lib/features/<feature>/{data,presentation}`.
   Add base packages. Create `localization_generator.bat`. Add `flutter test` to CI.
   *Done when:* the app opens to an empty shell and CI passes on a pull request.
-  *Status:* the shell runs on the emulator and CI now runs the tests. The pull request is not open yet.
+  *Status:* the shell runs on the emulator and CI now runs the tests. The pull request waits until the app has a first working version.
+  Until then, run the CI steps locally (analyze, test, release build) after each milestone.
 - [x] **T02 Theme.** `E2E` Light, dark and black palettes generated from one chosen color (port `shades()` from the
   design). Fonts: Archivo Black and Alexandria for headings, JetBrains Mono for Mermaid text, system font for body.
   *Done when:* a test shows button and link text reach 4.5:1 contrast for all six colors in all three modes.
