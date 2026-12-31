@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native screens cannot read Dart. Keep in step with app_colors.dart. -->
+<resources>
+    <color name="brand_yellow">#FDCF00</color>
+    <color name="brand_navy">#070A12</color>
+</resources>

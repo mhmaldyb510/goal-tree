@@ -1,6 +1,6 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** T12 waits for a try on a real phone. Next is T13, which needs U1. T01 stays open until the
+**Current task:** T12 and T26 wait for a try on a real phone. Next is T13, which needs U1. T01 stays open until the
 pull request.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
@@ -158,6 +158,7 @@ ADB. Run the on-device tests with
 - [ ] **T25 Polish.** `E2E` Black theme, right to left, large text, screen readers, reduced motion, 48 px touch targets.
   *Done when:* every screen is checked against this list.
 - [ ] **T26 Branding.** `E2E` App name, icon and splash from the Logo board.
+  Built and checked on an Android 9 emulator. Android 12 and later, and iOS, have not been run.
   *Done when:* they show correctly on a real device.
 - [ ] **T27 Store readiness.** `E2E` Release signing (not debug keys), App Check, privacy policy and account deletion
   links (needs U3).
@@ -241,4 +242,5 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2026-12-31 | T08–T12 | Built on sample data kept in memory, so changes are lost when the app restarts. Checked on the emulator (`integration_test/`). |
 | 2026-12-31 | T08–T12 | Icons are Material's, not the design's drawn ones. Export and everything AI or Plus is hidden. |
 | 2026-12-31 | T08 | The app now starts in the light theme, as the design does, instead of following the phone. |
+| 2027-01-01 | T26 | Icon and a yellow launch screen, the same in light and dark. Redraw the PNGs with `flutter test tool/app_icons.dart`. |
 | 2026-12-31 | T14 | Note: a Firestore write completes only when the server has it, so do not await it in `NodeDataSource`. |

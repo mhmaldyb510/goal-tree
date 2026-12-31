@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo, three quarters of the 72dp a launcher shows. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.84375" android:scaleY="0.84375" android:translateX="27" android:translateY="27">
+        <path
+            android:pathData="M46.32,10.64A21,21 0,1 0,20.87 43.81M32,59V36Q32,26 42,26H53A21,21 0,0 1,43.13 43.81"
+            android:strokeColor="@color/brand_navy"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="7.5" />
+    </group>
+</vector>
