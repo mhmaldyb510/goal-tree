@@ -4,6 +4,10 @@ abstract final class AppRoutes {
   static const reminders = '/reminders';
   static const settings = '/settings';
 
+  static const signIn = '/sign-in';
+  static const language = '/language';
+  static const account = '/account';
+
   static const newGoalPath = '/new';
   static const nodePath = '/node/:id';
   static const editNodePath = '/node/:id/edit';

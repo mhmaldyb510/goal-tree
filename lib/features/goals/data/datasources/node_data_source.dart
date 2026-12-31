@@ -15,4 +15,8 @@ abstract interface class NodeDataSource {
   Future<void> save(Iterable<GoalNode> nodes);
 
   Future<void> delete(Iterable<String> ids);
+
+  /// Removes all of this person's nodes from the server too, and fails if it
+  /// cannot reach it.
+  Future<void> deleteEverything();
 }

@@ -11,6 +11,8 @@ include: package:flutter_lints/flutter.yaml
 
 analyzer:
   exclude:
+    # npm packages for the Firestore rule tests.
+    - firestore_tests/**
     - build/**
     - android/**
     - ios/**

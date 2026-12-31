@@ -61,6 +61,13 @@ class NodeMockDataSource implements NodeDataSource {
     _changes.add(_snapshot());
   }
 
+  @override
+  Future<void> deleteEverything() async {
+    await _respond();
+    _nodes.clear();
+    _changes.add(_snapshot());
+  }
+
   List<GoalNode> _snapshot() => List.unmodifiable(_nodes.values);
 
   Future<void> _respond() async {

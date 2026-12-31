@@ -8,43 +8,76 @@ import '../core/theme/app_theme.dart';
 import '../core/utils/app_locales.dart';
 import '../core/widgets/system_bars.dart';
 import '../features/goals/data/datasources/node_data_source.dart';
-import '../features/goals/data/repositories/node_repository.dart';
-import '../features/goals/presentation/cubits/goals_cubit.dart';
 import '../features/settings/data/datasources/appearance_data_source.dart';
 import '../features/settings/presentation/cubits/appearance.dart';
 import '../features/settings/presentation/cubits/appearance_cubit.dart';
-import '../features/tree/presentation/cubits/tree_view_cubit.dart';
 import '../generated/locale_keys.g.dart';
+import '../features/auth/data/datasources/auth_data_source.dart';
+import '../features/auth/presentation/cubits/auth_cubit.dart';
+import '../features/goals/data/datasources/sync_data_source.dart';
+import '../features/settings/data/datasources/language_data_source.dart';
+import '../features/settings/presentation/cubits/language_cubit.dart';
 import 'app_router.dart';
+import 'auth_refresh.dart';
 
 class GoalTreeApp extends StatefulWidget {
-  const GoalTreeApp({super.key, required this.nodes, required this.appearance});
+  const GoalTreeApp({
+    super.key,
+    required this.auth,
+    required this.nodesFor,
+    required this.sync,
+    required this.appearance,
+    required this.language,
+  });
 
-  final NodeDataSource nodes;
+  final AuthDataSource auth;
+
+  /// The goals of one signed-in person.
+  final NodeDataSource Function(String userId) nodesFor;
+  final SyncDataSource sync;
   final AppearanceDataSource appearance;
+  final LanguageDataSource language;
 
   @override
   State<GoalTreeApp> createState() => _GoalTreeAppState();
 }
 
 class _GoalTreeAppState extends State<GoalTreeApp> {
-  final GoRouter _router = createAppRouter();
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+
+  /// A message left over, such as an Undo, belongs to the person who saw it.
+  late final AuthRefresh _refresh = AuthRefresh(
+    widget.auth,
+    onUserChanged: () => _messenger.currentState?.clearSnackBars(),
+  );
+  late final GoRouter _router = createAppRouter(
+    auth: widget.auth,
+    refresh: _refresh,
+    nodesFor: widget.nodesFor,
+  );
 
   @override
   void dispose() {
     _router.dispose();
+    _refresh.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
+    return MultiRepositoryProvider(
       providers: [
-        BlocProvider(create: (_) => GoalsCubit(NodeRepository(widget.nodes))),
-        BlocProvider(create: (_) => AppearanceCubit(widget.appearance)),
-        BlocProvider(create: (_) => TreeViewCubit()),
+        RepositoryProvider<AuthDataSource>.value(value: widget.auth),
+        RepositoryProvider<SyncDataSource>.value(value: widget.sync),
       ],
-      child: BlocBuilder<AppearanceCubit, Appearance>(builder: _app),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => AuthCubit(widget.auth)),
+          BlocProvider(create: (_) => AppearanceCubit(widget.appearance)),
+          BlocProvider(create: (_) => LanguageCubit(widget.language)),
+        ],
+        child: BlocBuilder<AppearanceCubit, Appearance>(builder: _app),
+      ),
     );
   }
 
@@ -58,6 +91,7 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: _messenger,
       onGenerateTitle: (context) => context.tr(LocaleKeys.app_name),
       localizationsDelegates: [
         // easy_localization's own delegate. Its Material ones belong to the

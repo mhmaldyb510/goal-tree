@@ -560,4 +560,28 @@ abstract class LocaleKeys {
       'youve_used_your_3_free_divisions';
   static const zoom_in = 'zoom_in';
   static const zoom_out = 'zoom_out';
+  static const forgot_password = 'forgot_password';
+  static const type_your_email_first = 'type_your_email_first';
+  static const that_email_looks_wrong = 'that_email_looks_wrong';
+  static const type_your_password = 'type_your_password';
+  static const wrong_email_or_password = 'wrong_email_or_password';
+  static const this_email_has_an_account = 'this_email_has_an_account';
+  static const use_at_least_6_characters = 'use_at_least_6_characters';
+  static const too_many_attempts = 'too_many_attempts';
+  static const no_connection = 'no_connection';
+  static const something_went_wrong = 'something_went_wrong';
+  static const google_account_already_used = 'google_account_already_used';
+  static const keep_one_way_to_sign_in = 'keep_one_way_to_sign_in';
+  static const open_the_link_sent_to_email = 'open_the_link_sent_to_email';
+  static const sign_in_again_to_continue = 'sign_in_again_to_continue';
+  static const confirm = 'confirm';
+  static const changes_not_uploaded = 'changes_not_uploaded';
+  static const they_may_be_lost_if_you_sign_out =
+      'they_may_be_lost_if_you_sign_out';
+  static const sign_out_anyway = 'sign_out_anyway';
+  static const language_english = 'language_english';
+  static const language_arabic = 'language_arabic';
+  static const language_spanish = 'language_spanish';
+  static const language_french = 'language_french';
+  static const google = 'google';
 }
