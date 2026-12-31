@@ -134,4 +134,34 @@ void main() {
     expect(find.text('Run a marathon'), findsNothing);
     expect(stores.keys, ['lina', 'sam@example.com']);
   });
+
+  testWidgets('a new email needs the password, then its link', (tester) async {
+    final auth = AuthMockDataSource.signedIn();
+    await pumpApp(tester, auth: auth);
+    await _openAccount(tester);
+    final email = find.byType(TextField).at(1);
+    String shown() => tester.widget<TextField>(email).controller!.text;
+
+    Future<void> type(String address) async {
+      await tester.enterText(email, address);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await settleAccounts(tester);
+    }
+
+    await type('not an address');
+    expect(find.text('That email address doesn’t look right.'), findsOneWidget);
+
+    await type('new@example.com');
+    await tester.enterText(find.byType(TextField).last, 'not it');
+    await _tap(tester, 'Confirm');
+    expect(find.text('Wrong email or password.'), findsOneWidget);
+    expect(shown(), 'lina@example.com');
+
+    await type('new@example.com');
+    await tester.enterText(find.byType(TextField).last, 'secret123');
+    await _tap(tester, 'Confirm');
+    expect(find.textContaining('new@example.com to confirm'), findsOneWidget);
+    // Unchanged until the link is opened.
+    expect(shown(), 'lina@example.com');
+  });
 }
