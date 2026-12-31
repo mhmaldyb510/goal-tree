@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "186101148510",
+    "project_id": "goaltree-40022",
+    "storage_bucket": "goaltree-40022.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:186101148510:android:6787274f72b997be043dcf",
+        "android_client_info": {
+          "package_name": "com.eldeeb.goal_tree"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "186101148510-c69tb13kkh4gvs036ih57hb4vgn4cg1g.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD42n-8BaYU7SJ6c95kpZFbSoWx_7HJq6I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "186101148510-c69tb13kkh4gvs036ih57hb4vgn4cg1g.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Each person reaches only their own goals. Everything else is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/nodes/{nodeId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isNode(request.resource.data);
+    }
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isNode(node) {
+      return node.title is string && node.title.size() > 0
+          && node.progress is int && node.progress >= 0 && node.progress <= 100
+          && (node.parentId == null || node.parentId is string);
+    }
+  }
+}

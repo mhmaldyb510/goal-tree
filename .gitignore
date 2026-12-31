@@ -46,3 +46,8 @@ app.*.map.json
 
 # Design export (kept locally, not published)
 /The new design.html
+
+# Firebase
+firestore_tests/node_modules/
+.firebase/
+*-debug.log
