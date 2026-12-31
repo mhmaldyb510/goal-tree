@@ -14,10 +14,15 @@ import 'features/settings/data/datasources/appearance_prefs_data_source.dart';
 import 'features/settings/data/datasources/language_prefs_data_source.dart';
 import 'firebase_options.dart';
 
-Future<void> main() async {
+Future<void> main() => startGoalTree();
+
+/// [connect] runs once Firebase is ready and before anything uses it, to point
+/// it somewhere else, such as the local emulators.
+Future<void> startGoalTree({Future<void> Function()? connect}) async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await connect?.call();
   final preferences = await SharedPreferences.getInstance();
   final firestore = FirebaseFirestore.instance;
   final sync = SyncFirestoreDataSource(firestore, preferences);

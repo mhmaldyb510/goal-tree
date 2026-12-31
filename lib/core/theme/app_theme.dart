@@ -92,6 +92,11 @@ ThemeData buildAppTheme(
         shape: rounded,
       ),
     ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: p.surface,
+      titleTextStyle: textTheme.titleLarge!.copyWith(color: p.ink),
+      contentTextStyle: textTheme.bodyMedium!.copyWith(color: p.ink),
+    ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: p.toast,

@@ -1,7 +1,7 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** T12 and T26 wait for a try on a real phone. Next is T13, which needs U1. T01 stays open until the
-pull request.
+**Current task:** T14 and T17 wait for the Firestore database (U1), and T16, T12 and T26 for a real phone. Next to
+build is T18. T01 stays open until the pull request.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
 rises from the steps up, and branches that go quiet are flagged.
@@ -19,8 +19,8 @@ rises from the steps up, and branches that go quiet are flagged.
 | M1 Foundation | T01–T04 | 3 / 4 |
 | M2 Data and logic | T05–T07 | 3 / 3 |
 | M3 Main screens (mock data) | T08–T12 | 4 / 5 |
-| M4 Firebase and accounts | T13–T17 | 0 / 5 |
-| M5 Settings and reminders | T18–T21 | 0 / 4 |
+| M4 Firebase and accounts | T13–T17 | 2 / 5 |
+| M5 Settings and reminders | T18–T21 | 1 / 4 |
 | M6 Mermaid files | T22–T24 | 0 / 3 |
 | M7 Release | T25–T27 | 0 / 3 |
 | Phase 2 (paid and server features) | P01–P09 | 0 / 9 |
@@ -117,11 +117,11 @@ ADB. Run the on-device tests with
   Built and passing on the emulator, with a simulated two-finger pinch. Not yet tried on a real phone.
 
 ### M4 Firebase and accounts (needs U1)
-- [ ] **T13 Firebase setup.** Configure the app, local emulator, security rules.
+- [x] **T13 Firebase setup.** Configure the app, local emulator, security rules.
   *Done when:* rule tests show one user cannot read or write another's data.
 - [ ] **T14 Firestore data source.** `E2E` Same interface as the mock. Offline changes sync later.
   *Done when:* changes made in airplane mode appear on a second device after reconnecting.
-- [ ] **T15 Email sign-in.** `E2E` Sign in, create account, error messages, language button, "Forgot password?", stay signed in.
+- [x] **T15 Email sign-in.** `E2E` Sign in, create account, error messages, language button, "Forgot password?", stay signed in.
   *Done when:* a signed-out user cannot reach the app.
 - [ ] **T16 Google sign-in.** `E2E` Apple sign-in waits for iOS.
   *Done when:* Google signs in on a real device.
@@ -134,7 +134,7 @@ ADB. Run the on-device tests with
 - [ ] **T18 Settings.** `E2E` Light, Dark, Black, Auto; six colors plus your own (hue, lightness, color code); tree
   direction; 12 or 24 hour clock; date order (English); digit style (Arabic).
   *Done when:* choices apply at once and survive a restart.
-- [ ] **T19 Language screen.** `E2E` "Same as phone" plus four languages, with a sample date and time.
+- [x] **T19 Language screen.** `E2E` "Same as phone" plus four languages, with a sample date and time.
   *Done when:* changing it updates every screen; the user's own words stay unchanged.
 - [ ] **T20 Reminders.** `E2E` Preview card; per goal: on/off, every day / weekdays / every Sunday, time; include my
   reason and a quote; master notification switch.
@@ -244,3 +244,10 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2026-12-31 | T08 | The app now starts in the light theme, as the design does, instead of following the phone. |
 | 2027-01-01 | T26 | Icon and a yellow launch screen, the same in light and dark. Redraw the PNGs with `flutter test tool/app_icons.dart`. |
 | 2026-12-31 | T14 | Note: a Firestore write completes only when the server has it, so do not await it in `NodeDataSource`. |
+| 2027-01-01 | T13 | Done. The rules are not deployed yet: the project has no Firestore database, and its location cannot be changed once chosen. |
+| 2027-01-01 | T14, T15, T17 | Built and checked on the emulator against the local Firebase emulators (`integration_test/account_sync_test.dart`). T14 and T17 still need the real database. |
+| 2027-01-01 | T14, T17 | "Offline" was checked with the app's sync switch, not airplane mode, and the second device was a direct write to the server. Changing email and connecting Google have no device check. |
+| 2027-01-01 | T16 | The account picker opens on the emulator. No account was chosen, so signing in is not checked. |
+| 2027-01-01 | T19 | Built with T15, for the language button on the sign-in screen. |
+| 2027-01-01 | — | Release builds need JDK 21: Android lint crashes on 17 once the Firebase plugins are in. CI now sets 21. |
+| 2027-01-01 | — | To run on the local emulators: start them, `adb reverse` ports 8080 and 9099, then `flutter run -t tool/main_emulators.dart` (debug only). |
