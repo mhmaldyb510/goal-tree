@@ -37,18 +37,22 @@ class TreeScene {
 
     final root = nodes.first.rect;
     final whyWidth = across ? 136.0 : 320.0;
+    // Ends just above the goal. The text sits at the bottom of the box, which is
+    // tall enough for its longest form.
+    const whyHeight = 136.0;
     final why = Rect.fromLTWH(
       across
           ? (rightToLeft ? root.right - whyWidth : root.left)
           : root.center.dx - whyWidth / 2,
-      root.top - 74,
+      root.top - 12 - whyHeight,
       whyWidth,
-      62,
+      whyHeight,
     );
     final rects = nodes.map((node) => node.rect);
     final bounds = Rect.fromLTRB(
       rects.map((r) => r.left).reduce(min),
-      min(why.top + (across ? -40 : 14), rects.map((r) => r.top).reduce(min)),
+      // Room kept for the reason when fitting the tree on screen.
+      min(root.top - (across ? 114 : 60), rects.map((r) => r.top).reduce(min)),
       rects.map((r) => r.right).reduce(max),
       rects.map((r) => r.bottom + 14).reduce(max),
     );

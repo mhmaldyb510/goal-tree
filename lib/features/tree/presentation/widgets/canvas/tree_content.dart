@@ -71,7 +71,7 @@ class TreeContent extends StatelessWidget {
                 : Alignment.bottomCenter,
             child: Text(
               why,
-              maxLines: 3,
+              maxLines: across ? 5 : 3,
               overflow: TextOverflow.ellipsis,
               textAlign: across ? TextAlign.start : TextAlign.center,
               style: theme.textTheme.bodyLarge!.copyWith(color: palette.muted),

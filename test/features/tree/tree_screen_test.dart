@@ -132,6 +132,25 @@ void main() {
     expect((tester.getCenter(_card('eng')) - before).distance, lessThan(0.5));
   });
 
+  testWidgets('the whole reason shows above the goal', (tester) async {
+    await pumpApp(tester, size: _wide);
+    await openPlace(tester, AppRoutes.tree('usa'));
+    final reason = find.textContaining('To build things');
+
+    for (final turn in [false, true]) {
+      if (turn) await _tap(tester, find.byTooltip('Grow the tree sideways'));
+      final text = tester.renderObject<RenderBox>(reason);
+      expect(
+        text.size.height,
+        greaterThanOrEqualTo(text.getMaxIntrinsicHeight(text.size.width)),
+      );
+      expect(
+        tester.getRect(reason).bottom,
+        lessThan(tester.getRect(_card('usa')).top),
+      );
+    }
+  });
+
   testWidgets('fits a small right-to-left phone', (tester) async {
     await pumpApp(
       tester,
