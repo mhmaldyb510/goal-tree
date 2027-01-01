@@ -65,8 +65,8 @@ screens look right in light, dark and Arabic (right to left).
 
 **Tasks marked `E2E`** are done only after an end-to-end test of the running app on the Android emulator over
 ADB. Run the on-device tests with
-`flutter drive --driver=test_driver/integration_test.dart --target=integration_test/<name>_test.dart -d <device>`
-(screenshots land in `build/e2e/`), then check the installed app by hand over ADB.
+`flutter drive --driver=test_driver/integration_test.dart --target=integration_test/<name>_test.dart -d <device> --keep-app-running`
+(screenshots land in `build/e2e/`; without that last flag the app is uninstalled afterwards, with its sign-in and settings), then check the installed app by hand over ADB.
 
 ---
 
