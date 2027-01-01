@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "186101148510-gdpbi0d4uip44jtprk1ca4neg9lfcmih.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.eldeeb.goal_tree",
+            "certificate_hash": "120dd39795f352034be3f865e9f1b186917dee4e"
+          }
+        },
+        {
           "client_id": "186101148510-vr3k7snug5b3s7frqm2mt6eipc8vj843.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
