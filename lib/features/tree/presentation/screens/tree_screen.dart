@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/app_routes.dart';
+import '../../../../core/tree_layout/tree_layout.dart';
 import '../../../../core/widgets/page_scaffold.dart';
 import '../../../../core/widgets/round_icon_button.dart';
 import '../../../../generated/locale_keys.g.dart';
@@ -12,6 +13,7 @@ import '../../../goals/data/models/goal_rules.dart';
 import '../../../goals/presentation/cubits/goals_cubit.dart';
 import '../../../goals/presentation/cubits/goals_state.dart';
 import '../../../goals/presentation/goal_actions.dart';
+import '../../../settings/presentation/cubits/appearance_cubit.dart';
 import '../cubits/tree_view_cubit.dart';
 import '../cubits/tree_view_state.dart';
 import '../tree_camera.dart';
@@ -58,11 +60,15 @@ class _TreeScreenState extends State<TreeScreen> {
     super.dispose();
   }
 
-  TreeScene _scene(GoalForest forest, TreeViewState view) => TreeScene(
+  TreeScene _scene(
+    GoalForest forest,
+    TreeViewState view,
+    TreeDirection direction,
+  ) => TreeScene(
     forest: forest,
     goalId: widget.goalId,
     open: view.open,
-    direction: view.direction,
+    direction: direction,
     rightToLeft: Directionality.of(context) == TextDirection.rtl,
   );
 
@@ -77,8 +83,8 @@ class _TreeScreenState extends State<TreeScreen> {
       forest,
       TreeViewState(
         open: open.contains(id) ? open.difference({id}) : {...open, id},
-        direction: cubit.state.direction,
       ),
+      context.read<AppearanceCubit>().state.treeDirection,
     );
     final before = scene.find(id);
     final after = next.find(id);
@@ -107,6 +113,9 @@ class _TreeScreenState extends State<TreeScreen> {
   Widget build(BuildContext context) {
     final state = context.watch<GoalsCubit>().state;
     final view = context.watch<TreeViewCubit>().state;
+    final direction = context.select(
+      (AppearanceCubit cubit) => cubit.state.treeDirection,
+    );
     final forest = state is GoalsLoaded ? state.forest : null;
 
     if (forest == null || forest.find(widget.goalId) == null) {
@@ -130,7 +139,7 @@ class _TreeScreenState extends State<TreeScreen> {
     final branchNodes = forest.branchOf(widget.goalId);
     final ids = {for (final node in branchNodes) node.id};
     final selectedId = ids.contains(_selectedId) ? _selectedId : widget.goalId;
-    final scene = _scene(forest, view);
+    final scene = _scene(forest, view, direction);
     final branches = [
       for (final node in branchNodes.skip(1))
         if (forest.hasChildren(node.id)) node.id,
@@ -177,11 +186,11 @@ class _TreeScreenState extends State<TreeScreen> {
             bottom: 12,
             child: Center(
               child: TreeToolbar(
-                direction: view.direction,
+                direction: direction,
                 anyOpen: anyOpen,
                 onDirection: () {
                   _camera.reset();
-                  cubit.toggleDirection();
+                  context.read<AppearanceCubit>().toggleTreeDirection();
                 },
                 onFoldAll: () {
                   _camera.reset();

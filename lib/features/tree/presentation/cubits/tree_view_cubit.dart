@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/tree_layout/tree_layout.dart';
 import 'tree_view_state.dart';
 
 class TreeViewCubit extends Cubit<TreeViewState> {
@@ -16,15 +15,5 @@ class TreeViewCubit extends Cubit<TreeViewState> {
 
   void fold(Iterable<String> ids) => _set(state.open.difference(ids.toSet()));
 
-  void toggleDirection() => emit(
-    TreeViewState(
-      open: state.open,
-      direction: state.direction == TreeDirection.down
-          ? TreeDirection.across
-          : TreeDirection.down,
-    ),
-  );
-
-  void _set(Set<String> open) =>
-      emit(TreeViewState(open: open, direction: state.direction));
+  void _set(Set<String> open) => emit(TreeViewState(open: open));
 }

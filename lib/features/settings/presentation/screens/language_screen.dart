@@ -77,7 +77,7 @@ class LanguageScreen extends StatelessWidget {
           Text(
             [
               context.date(now, full: true),
-              TimeOfDay.fromDateTime(now).format(context),
+              context.time(now.hour, now.minute),
             ].join(context.tr(LocaleKeys.k_)),
             style: theme.textTheme.titleMedium,
           ),

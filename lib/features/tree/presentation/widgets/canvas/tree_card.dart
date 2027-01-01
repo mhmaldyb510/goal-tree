@@ -70,11 +70,7 @@ class TreeCard extends StatelessWidget {
             if (!across) context.stepCount(forest, node.id),
           ].join(context.tr(LocaleKeys.k_))
         : isStalled
-        ? context.plural(
-            LocaleKeys.quiet_n_days,
-            forest.quietDaysOf(node.id),
-            name: 'n',
-          )
+        ? context.counted(LocaleKeys.quiet_n_days, forest.quietDaysOf(node.id))
         : null;
     final radius = BorderRadius.circular(style.radius);
 
