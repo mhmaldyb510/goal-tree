@@ -479,6 +479,8 @@ abstract class LocaleKeys {
   static const turn_off_ai = 'turn_off_ai';
   static const turn_on_ai = 'turn_on_ai';
   static const turn_on_notifications = 'turn_on_notifications';
+  static const turn_on_notifications_in_your_phones_sett =
+      'turn_on_notifications_in_your_phones_sett';
   static const turning_notes_into_a_tree_is_part_of_plu =
       'turning_notes_into_a_tree_is_part_of_plu';
   static const turning_your_notes_into_a_tree =

@@ -17,6 +17,9 @@ import 'package:goal_tree/features/goals/presentation/widgets/goals/goals_header
 import 'package:goal_tree/features/settings/data/datasources/appearance_prefs_data_source.dart';
 import 'package:goal_tree/features/settings/data/datasources/language_prefs_data_source.dart';
 import 'package:goal_tree/features/settings/data/datasources/region_prefs_data_source.dart';
+import 'package:goal_tree/features/reminders/data/datasources/notification_data_source.dart';
+import 'package:goal_tree/features/reminders/data/datasources/notification_mock_data_source.dart';
+import 'package:goal_tree/features/reminders/data/datasources/reminder_prefs_local_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 NodeMockDataSource sampleSource() =>
@@ -43,6 +46,7 @@ Future<void> pumpApp(
   NodeDataSource Function(String userId)? nodesFor,
   AuthDataSource? auth,
   SyncDataSource? sync,
+  NotificationDataSource? notifications,
   Map<String, Object> preferences = const {},
   Size size = const Size(360, 780),
 }) async {
@@ -68,6 +72,8 @@ Future<void> pumpApp(
           appearance: AppearancePrefsDataSource(stored),
           language: LanguagePrefsDataSource(stored),
           region: RegionPrefsDataSource(stored),
+          notifications: notifications ?? NotificationMockDataSource(),
+          reminderPrefs: ReminderPrefsLocalDataSource(stored),
         ),
       ),
     );

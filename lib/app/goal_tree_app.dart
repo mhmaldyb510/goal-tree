@@ -10,12 +10,17 @@ import '../core/utils/region_format.dart';
 import '../core/widgets/region_scope.dart';
 import '../core/widgets/system_bars.dart';
 import '../features/goals/data/datasources/node_data_source.dart';
+import '../features/reminders/data/datasources/notification_data_source.dart';
+import '../features/reminders/data/datasources/reminder_prefs_data_source.dart';
+import '../features/reminders/data/repositories/reminder_repository.dart';
+import '../features/reminders/presentation/cubits/reminder_settings_cubit.dart';
 import '../features/settings/data/datasources/appearance_data_source.dart';
 import '../features/settings/presentation/cubits/appearance.dart';
 import '../features/settings/presentation/cubits/appearance_cubit.dart';
 import '../generated/locale_keys.g.dart';
 import '../features/auth/data/datasources/auth_data_source.dart';
 import '../features/auth/presentation/cubits/auth_cubit.dart';
+import '../features/auth/presentation/cubits/auth_state.dart';
 import '../features/goals/data/datasources/sync_data_source.dart';
 import '../features/settings/data/datasources/language_data_source.dart';
 import '../features/settings/data/datasources/region_data_source.dart';
@@ -33,6 +38,8 @@ class GoalTreeApp extends StatefulWidget {
     required this.appearance,
     required this.language,
     required this.region,
+    required this.notifications,
+    required this.reminderPrefs,
   });
 
   final AuthDataSource auth;
@@ -43,6 +50,8 @@ class GoalTreeApp extends StatefulWidget {
   final AppearanceDataSource appearance;
   final LanguageDataSource language;
   final RegionDataSource region;
+  final NotificationDataSource notifications;
+  final ReminderPrefsDataSource reminderPrefs;
 
   @override
   State<GoalTreeApp> createState() => _GoalTreeAppState();
@@ -62,6 +71,18 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
     nodesFor: widget.nodesFor,
   );
 
+  late final _reminders = ReminderRepository(
+    widget.notifications,
+    widget.reminderPrefs,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // Nothing is to be left waiting for someone who is signed out.
+    if (widget.auth.currentUser == null) _reminders.cancelAll();
+  }
+
   @override
   void dispose() {
     _router.dispose();
@@ -75,6 +96,7 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
       providers: [
         RepositoryProvider<AuthDataSource>.value(value: widget.auth),
         RepositoryProvider<SyncDataSource>.value(value: widget.sync),
+        RepositoryProvider<ReminderRepository>.value(value: _reminders),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -82,8 +104,14 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
           BlocProvider(create: (_) => AppearanceCubit(widget.appearance)),
           BlocProvider(create: (_) => LanguageCubit(widget.language)),
           BlocProvider(create: (_) => RegionCubit(widget.region)),
+          BlocProvider(create: (_) => ReminderSettingsCubit(_reminders)),
         ],
-        child: BlocBuilder<AppearanceCubit, Appearance>(builder: _app),
+        child: BlocListener<AuthCubit, AuthState>(
+          listener: (_, state) {
+            if (state is AuthSignedOut) _reminders.cancelAll();
+          },
+          child: BlocBuilder<AppearanceCubit, Appearance>(builder: _app),
+        ),
       ),
     );
   }

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/models/goal_forest.dart';
 import '../../data/models/goal_node.dart';
+import '../../data/models/node_reminder.dart';
 import '../../data/repositories/node_repository.dart';
 import 'goals_state.dart';
 
@@ -44,6 +45,9 @@ class GoalsCubit extends Cubit<GoalsState> {
 
   Future<void> edit(String id, GoalNode Function(GoalNode) change) =>
       _repository.edit(id, change);
+
+  Future<void> setReminder(String id, NodeReminder reminder) =>
+      _repository.setReminder(id, reminder);
 
   /// Returns the steps as they were, for Undo.
   Future<List<GoalNode>> setDone(String id, {required bool done}) =>

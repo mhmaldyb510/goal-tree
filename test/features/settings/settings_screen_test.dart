@@ -9,15 +9,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/pump_app.dart';
 
-Color background(WidgetTester tester) => Theme.of(
-  tester.element(find.byType(Scaffold).first),
-).scaffoldBackgroundColor;
+Color background(WidgetTester tester) =>
+    Theme.of(tester.element(find.byType(Scaffold).first))
+        .scaffoldBackgroundColor;
 
-Color fill(WidgetTester tester) => Theme.of(
-  tester.element(find.byType(Scaffold).first),
-).extension<AppPalette>()!.fill;
+Color fill(WidgetTester tester) =>
+    Theme.of(tester.element(find.byType(Scaffold).first))
+        .extension<AppPalette>()!
+        .fill;
 
-Future<void> openSettings(WidgetTester tester, [String tab = 'Settings']) async {
+Future<void> openSettings(
+  WidgetTester tester, [
+  String tab = 'Settings',
+]) async {
   await tester.tap(find.text(tab).last);
   await tester.pumpAndSettle();
 }
@@ -82,10 +86,7 @@ void main() {
   ) async {
     await pumpApp(tester);
     await openSettings(tester);
-    await tapInSettings(
-      tester,
-      find.bySemanticsLabel('Choose your own color'),
-    );
+    await tapInSettings(tester, find.bySemanticsLabel('Choose your own color'));
     final field = find.descendant(
       of: find.byType(OwnColorPanel),
       matching: find.byType(TextField),

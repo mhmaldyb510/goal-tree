@@ -6,6 +6,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/widgets/card_list.dart';
 import '../../../../core/widgets/screen_header.dart';
 import '../../../../generated/locale_keys.g.dart';
+import '../../../reminders/presentation/widgets/notification_settings_section.dart';
 import '../widgets/appearance/appearance_section.dart';
 import '../widgets/region/region_section.dart';
 import '../widgets/settings_row.dart';
@@ -36,6 +37,8 @@ class SettingsScreen extends StatelessWidget {
               const AppearanceSection(),
               const SizedBox(height: 24),
               const RegionSection(),
+              const SizedBox(height: 24),
+              const NotificationSettingsSection(),
             ],
           ),
         ),
