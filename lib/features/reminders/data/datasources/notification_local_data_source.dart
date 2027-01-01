@@ -63,9 +63,7 @@ class NotificationLocalDataSource implements NotificationDataSource {
     Map<NotificationKind, String> kinds,
   ) async {
     await _ready;
-    // Read every time, as the person may have travelled.
-    final zone = await FlutterTimezone.getLocalTimezone();
-    final here = tz.getLocation(zone.identifier);
+    final here = await _zone();
 
     final kept = {for (final item in plan) item.id};
     for (final waiting in await _plugin.pendingNotificationRequests()) {
@@ -75,19 +73,12 @@ class NotificationLocalDataSource implements NotificationDataSource {
     // Without leave for exact alarms, the phone may show them a little late.
     final exact = await _android?.canScheduleExactNotifications() ?? false;
     for (final item in plan) {
-      final at = item.at;
       await _plugin.zonedSchedule(
         id: item.id,
         title: item.title,
         body: item.body,
-        scheduledDate: tz.TZDateTime(
-          here,
-          at.year,
-          at.month,
-          at.day,
-          at.hour,
-          at.minute,
-        ),
+        // The same moment, told in the phone's zone.
+        scheduledDate: tz.TZDateTime.from(item.at, here),
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             item.kind.name,
@@ -108,6 +99,18 @@ class NotificationLocalDataSource implements NotificationDataSource {
           NotificationRepeat.weekly => DateTimeComponents.dayOfWeekAndTime,
         },
       );
+    }
+  }
+
+  /// Read every time, as the person may have travelled. A zone the database
+  /// does not know, such as a bare offset, still gets the right moment; only
+  /// repeats drift when its clocks change.
+  Future<tz.Location> _zone() async {
+    final zone = await FlutterTimezone.getLocalTimezone();
+    try {
+      return tz.getLocation(zone.identifier);
+    } on tz.LocationNotFoundException {
+      return tz.UTC;
     }
   }
 
