@@ -534,5 +534,19 @@
   "language_arabic": "العربية",
   "language_spanish": "Español",
   "language_french": "Français",
-  "google": "Google"
+  "google": "Google",
+  "open_my_own_bakery": "Open my own bakery",
+  "learn_the_craft": "Learn the craft",
+  "find_a_place": "Find a place",
+  "save_for_the_first_year": "Save for the first year",
+  "finish_a_pastry_course": "Finish a pastry course",
+  "sell_at_a_weekly_market": "Sell at a weekly market",
+  "compare_three_locations": "Compare three locations",
+  "sign_the_lease": "Sign the lease",
+  "put_aside_money_each_month": "Put aside money each month",
+  "learn_to_swim": "Learn to swim",
+  "join_a_beginner_class": "Join a beginner class",
+  "swim_50_metres_without_stopping": "Swim 50 metres without stopping",
+  "saved_file": "Saved {file}",
+  "the_file_could_not_be_saved": "The file could not be saved. Copy the text instead."
 }

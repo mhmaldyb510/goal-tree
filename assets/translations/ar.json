@@ -591,5 +591,19 @@
   "language_arabic": "العربية",
   "language_spanish": "Español",
   "language_french": "Français",
-  "google": "Google"
+  "google": "Google",
+  "open_my_own_bakery": "افتتاح مخبزي الخاص",
+  "learn_the_craft": "تعلم المهنة",
+  "find_a_place": "إيجاد مكان",
+  "save_for_the_first_year": "الادخار للسنة الأولى",
+  "finish_a_pastry_course": "إنهاء دورة المعجنات",
+  "sell_at_a_weekly_market": "البيع في السوق الأسبوعي",
+  "compare_three_locations": "مقارنة ثلاثة مواقع",
+  "sign_the_lease": "توقيع عقد الإيجار",
+  "put_aside_money_each_month": "ادخار مبلغ كل شهر",
+  "learn_to_swim": "تعلم السباحة",
+  "join_a_beginner_class": "الالتحاق بدورة للمبتدئين",
+  "swim_50_metres_without_stopping": "السباحة 50 مترًا دون توقف",
+  "saved_file": "تم حفظ {file}",
+  "the_file_could_not_be_saved": "تعذر حفظ الملف. انسخ النص بدلًا من ذلك."
 }

@@ -204,6 +204,19 @@ class _GoalFormScreenState extends State<GoalFormScreen> {
             value: _priority,
             onChanged: (value) => setState(() => _priority = value),
           ),
+          // For a new goal, not a step.
+          if (editing == null && _isGoal) ...[
+            const SizedBox(height: 16),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => context.pushReplacement(AppRoutes.import),
+                child: Text(
+                  context.tr(LocaleKeys.import_a_mermaid_file_instead),
+                ),
+              ),
+            ),
+          ],
           if (editing != null) ...[
             const SizedBox(height: 16),
             Align(

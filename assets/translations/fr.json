@@ -534,5 +534,19 @@
   "language_arabic": "العربية",
   "language_spanish": "Español",
   "language_french": "Français",
-  "google": "Google"
+  "google": "Google",
+  "open_my_own_bakery": "Ouvrir ma boulangerie",
+  "learn_the_craft": "Apprendre le métier",
+  "find_a_place": "Trouver un local",
+  "save_for_the_first_year": "Épargner pour la première année",
+  "finish_a_pastry_course": "Finir un cours de pâtisserie",
+  "sell_at_a_weekly_market": "Vendre au marché hebdomadaire",
+  "compare_three_locations": "Comparer trois emplacements",
+  "sign_the_lease": "Signer le bail",
+  "put_aside_money_each_month": "Mettre de côté chaque mois",
+  "learn_to_swim": "Apprendre à nager",
+  "join_a_beginner_class": "Suivre un cours débutant",
+  "swim_50_metres_without_stopping": "Nager 50 mètres sans pause",
+  "saved_file": "{file} enregistré",
+  "the_file_could_not_be_saved": "Le fichier n’a pas pu être enregistré. Copiez plutôt le texte."
 }

@@ -8,6 +8,7 @@ import '../../../../core/widgets/screen_header.dart';
 import '../../../../generated/locale_keys.g.dart';
 import '../../../reminders/presentation/widgets/notification_settings_section.dart';
 import '../widgets/appearance/appearance_section.dart';
+import '../widgets/mermaid_section.dart';
 import '../widgets/region/region_section.dart';
 import '../widgets/settings_row.dart';
 
@@ -39,6 +40,8 @@ class SettingsScreen extends StatelessWidget {
               const RegionSection(),
               const SizedBox(height: 24),
               const NotificationSettingsSection(),
+              const SizedBox(height: 24),
+              const MermaidSection(),
             ],
           ),
         ),

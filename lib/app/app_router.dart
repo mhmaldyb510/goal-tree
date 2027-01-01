@@ -8,6 +8,8 @@ import '../features/auth/presentation/screens/sign_in_screen.dart';
 import '../features/goals/presentation/screens/goal_form_screen.dart';
 import '../features/goals/presentation/screens/goals_screen.dart';
 import '../features/goals/presentation/screens/node_detail_screen.dart';
+import '../features/mermaid/presentation/screens/export_screen.dart';
+import '../features/mermaid/presentation/screens/import_screen.dart';
 import '../features/reminders/presentation/screens/reminders_screen.dart';
 import '../features/settings/presentation/screens/language_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
@@ -56,6 +58,15 @@ GoRouter createAppRouter({
         GoRoute(
           path: AppRoutes.account,
           builder: (context, state) => const AccountScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.import,
+          builder: (context, state) => const ImportScreen(),
+        ),
+        GoRoute(
+          path: AppRoutes.exportPath,
+          builder: (context, state) =>
+              ExportScreen(goalId: state.uri.queryParameters['goal']),
         ),
         GoRoute(
           path: AppRoutes.newGoalPath,

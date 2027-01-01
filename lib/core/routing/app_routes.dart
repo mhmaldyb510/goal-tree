@@ -7,12 +7,20 @@ abstract final class AppRoutes {
   static const signIn = '/sign-in';
   static const language = '/language';
   static const account = '/account';
+  static const import = '/import';
+  static const exportPath = '/export';
 
   static const newGoalPath = '/new';
   static const nodePath = '/node/:id';
   static const editNodePath = '/node/:id/edit';
   static const addStepPath = '/node/:id/add';
   static const treePath = '/tree/:id';
+
+  /// Goals as Mermaid text, with one of them picked if [goalId] is given.
+  static String export([String? goalId]) => Uri(
+    path: exportPath,
+    queryParameters: goalId == null ? null : {'goal': goalId},
+  ).toString();
 
   static String newGoal([String title = '']) => Uri(
     path: newGoalPath,

@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/routing/app_routes.dart';
 import '../../../../../core/widgets/bottom_bar.dart';
 import '../../../../../generated/locale_keys.g.dart';
+import '../../../data/models/goal_node.dart';
 
 /// Names a new goal and carries the name into the form.
 class QuickAddBar extends StatefulWidget {
@@ -40,6 +42,9 @@ class _QuickAddBarState extends State<QuickAddBar> {
             child: TextField(
               controller: _title,
               textInputAction: TextInputAction.done,
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(maxTitleLength),
+              ],
               onSubmitted: (_) => _add(),
               decoration: InputDecoration(
                 hintText: context.tr(LocaleKeys.name_a_new_goal),

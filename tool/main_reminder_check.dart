@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
+import 'package:goal_tree/features/mermaid/data/datasources/mermaid_file_mock_data_source.dart';
 import 'package:goal_tree/app/app_localization.dart';
 import 'package:goal_tree/app/goal_tree_app.dart';
 import 'package:goal_tree/features/auth/data/datasources/auth_mock_data_source.dart';
@@ -45,6 +46,7 @@ Future<void> main() async {
         region: RegionPrefsDataSource(preferences),
         notifications: NotificationLocalDataSource(),
         reminderPrefs: ReminderPrefsLocalDataSource(preferences),
+        files: MermaidFileMockDataSource(),
       ),
     ),
   );

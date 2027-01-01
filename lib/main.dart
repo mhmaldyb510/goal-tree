@@ -10,6 +10,7 @@ import 'app/goal_tree_app.dart';
 import 'features/auth/data/datasources/auth_firebase_data_source.dart';
 import 'features/goals/data/datasources/node_firestore_data_source.dart';
 import 'features/goals/data/datasources/sync_firestore_data_source.dart';
+import 'features/mermaid/data/datasources/mermaid_file_picker_data_source.dart';
 import 'features/settings/data/datasources/appearance_prefs_data_source.dart';
 import 'features/settings/data/datasources/language_prefs_data_source.dart';
 import 'features/settings/data/datasources/region_prefs_data_source.dart';
@@ -42,6 +43,7 @@ Future<void> startGoalTree({Future<void> Function()? connect}) async {
         region: RegionPrefsDataSource(preferences),
         notifications: NotificationLocalDataSource(),
         reminderPrefs: ReminderPrefsLocalDataSource(preferences),
+        files: MermaidFilePickerDataSource(),
       ),
     ),
   );

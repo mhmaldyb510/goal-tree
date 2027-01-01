@@ -9,7 +9,7 @@ import '../../../../goals/data/models/goal_rules.dart';
 import '../../../../goals/presentation/goal_actions.dart';
 import 'panel_button.dart';
 
-/// The goal offers a sub-goal and editing; a step offers ticking, a step under
+/// The goal offers a sub-goal, editing and export; a step offers ticking, a step under
 /// it and its details.
 class PanelActions extends StatelessWidget {
   const PanelActions({
@@ -37,6 +37,10 @@ class PanelActions extends StatelessWidget {
             PanelButton(
               label: context.tr(LocaleKeys.edit),
               onPressed: () => context.push(AppRoutes.editNode(nodeId)),
+            ),
+            PanelButton(
+              label: context.tr(LocaleKeys.k_export),
+              onPressed: () => context.push(AppRoutes.export(nodeId)),
             ),
           ]
         : [
