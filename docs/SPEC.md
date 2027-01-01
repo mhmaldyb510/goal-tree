@@ -1,6 +1,6 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** T14 waits for an airplane-mode try, and T16, T12 and T26 for a real phone. Next to build is T18. T01 stays open until the pull request.
+**Current task:** M4 is done. T12 and T26 wait for a try on a real phone. Next to build is T18. T01 stays open until the pull request.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
 rises from the steps up, and branches that go quiet are flagged.
@@ -18,7 +18,7 @@ rises from the steps up, and branches that go quiet are flagged.
 | M1 Foundation | T01–T04 | 3 / 4 |
 | M2 Data and logic | T05–T07 | 3 / 3 |
 | M3 Main screens (mock data) | T08–T12 | 4 / 5 |
-| M4 Firebase and accounts | T13–T17 | 3 / 5 |
+| M4 Firebase and accounts | T13–T17 | 5 / 5 |
 | M5 Settings and reminders | T18–T21 | 1 / 4 |
 | M6 Mermaid files | T22–T24 | 0 / 3 |
 | M7 Release | T25–T27 | 0 / 3 |
@@ -118,11 +118,11 @@ ADB. Run the on-device tests with
 ### M4 Firebase and accounts (needs U1)
 - [x] **T13 Firebase setup.** Configure the app, local emulator, security rules.
   *Done when:* rule tests show one user cannot read or write another's data.
-- [ ] **T14 Firestore data source.** `E2E` Same interface as the mock. Offline changes sync later.
+- [x] **T14 Firestore data source.** `E2E` Same interface as the mock. Offline changes sync later.
   *Done when:* changes made in airplane mode appear on a second device after reconnecting.
 - [x] **T15 Email sign-in.** `E2E` Sign in, create account, error messages, language button, "Forgot password?", stay signed in.
   *Done when:* a signed-out user cannot reach the app.
-- [ ] **T16 Google sign-in.** `E2E` Apple sign-in waits for iOS.
+- [x] **T16 Google sign-in.** `E2E` Apple sign-in waits for iOS.
   *Done when:* Google signs in on a real device.
 - [x] **T17 Account screen.** `E2E` Name, email, password reset link, connect and disconnect providers (never the last
   one), "Sync across devices" switch, sign out (warn if changes are unsent), delete account with all its data
@@ -253,3 +253,5 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2027-01-01 | T13 | Firestore database created in `europe-west3` (cannot be changed) and `firestore.rules` published. Anonymous read and write are refused. |
 | 2027-01-01 | T14, T17 | Checked on the real project with a throwaway account and a second Firebase client. Deleting removed the goals and the account. |
 | 2027-01-01 | T14 | Left to try: airplane mode on a phone, then look on a second device. So far "offline" was the sync switch. |
+| 2027-01-01 | T16 | Accepted by the owner, who signed in with Google on the emulator. Not yet tried on a real phone. |
+| 2027-01-01 | T14 | Accepted by the owner without the airplane-mode try; queued changes were checked with the sync switch. |
