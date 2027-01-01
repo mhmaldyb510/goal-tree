@@ -31,16 +31,16 @@ extension GoalRules on GoalForest {
   /// True if the node or one of its parents is paused.
   bool isPaused(String id) => lineageOf(id).any((node) => node.paused);
 
-  /// Only goals, their direct steps and steps with their own steps are flagged.
-  bool isStalled(String id) {
+  /// Only goals, their direct steps and steps with their own steps are flagged,
+  /// and only while unfinished and not paused.
+  bool canGoQuiet(String id) {
     final subject = node(id);
     final parent = subject.parentId;
     final isBranch = parent == null || hasChildren(id) || node(parent).isGoal;
-    return isBranch &&
-        !isPaused(id) &&
-        !isDone(id) &&
-        quietDaysOf(id) >= stallDays;
+    return isBranch && !isPaused(id) && !isDone(id);
   }
+
+  bool isStalled(String id) => canGoQuiet(id) && quietDaysOf(id) >= stallDays;
 
   /// True for a stalled node and for the unfinished nodes under it.
   bool isInStalledBranch(String id) =>

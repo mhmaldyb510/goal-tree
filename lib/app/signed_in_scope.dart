@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/reminders/presentation/widgets/reminder_scheduler.dart';
 import '../features/goals/data/datasources/node_data_source.dart';
 import '../features/goals/data/repositories/node_repository.dart';
 import '../features/goals/presentation/cubits/goals_cubit.dart';
@@ -34,7 +35,7 @@ class _SignedInScopeState extends State<SignedInScope> {
           BlocProvider(create: (_) => GoalsCubit(NodeRepository(_nodes))),
           BlocProvider(create: (_) => TreeViewCubit()),
         ],
-        child: widget.child,
+        child: ReminderScheduler(child: widget.child),
       ),
     );
   }
