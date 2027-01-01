@@ -6,6 +6,7 @@ import 'package:goal_tree/app/goal_tree_app.dart';
 import 'package:goal_tree/features/auth/data/datasources/auth_mock_data_source.dart';
 import 'package:goal_tree/features/goals/data/datasources/sync_mock_data_source.dart';
 import 'package:goal_tree/features/settings/data/datasources/language_prefs_data_source.dart';
+import 'package:goal_tree/features/settings/data/datasources/region_prefs_data_source.dart';
 import 'package:goal_tree/core/routing/app_routes.dart';
 import 'package:goal_tree/core/utils/app_locales.dart';
 import 'package:goal_tree/features/goals/data/datasources/node_data_source.dart';
@@ -39,6 +40,7 @@ void main() {
           language: LanguagePrefsDataSource(
             await SharedPreferences.getInstance(),
           ),
+          region: RegionPrefsDataSource(await SharedPreferences.getInstance()),
         ),
       ),
     );

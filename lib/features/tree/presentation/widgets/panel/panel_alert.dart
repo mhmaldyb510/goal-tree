@@ -1,6 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/utils/app_formats.dart';
 import '../../../../../core/theme/app_palette.dart';
 import '../../../../../generated/locale_keys.g.dart';
 
@@ -26,7 +26,7 @@ class PanelAlert extends StatelessWidget {
           Icon(Icons.warning_amber_rounded, size: 14, color: palette.navy),
           const SizedBox(width: 6),
           Text(
-            context.plural(LocaleKeys.quiet_n_days, days, name: 'n'),
+            context.counted(LocaleKeys.quiet_n_days, days),
             style: theme.textTheme.labelMedium!.copyWith(color: palette.navy),
           ),
         ],

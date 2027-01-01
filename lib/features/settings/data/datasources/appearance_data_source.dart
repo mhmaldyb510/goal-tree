@@ -5,5 +5,13 @@ abstract interface class AppearanceDataSource {
 
   String? readLastDarkTheme();
 
+  int? readColor();
+
+  String? readTreeDirection();
+
   Future<void> saveTheme(String theme, {required String lastDarkTheme});
+
+  Future<void> saveColor(int color);
+
+  Future<void> saveTreeDirection(String direction);
 }

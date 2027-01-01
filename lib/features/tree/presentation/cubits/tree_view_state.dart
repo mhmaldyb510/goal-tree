@@ -1,13 +1,7 @@
-import '../../../../core/tree_layout/tree_layout.dart';
-
-/// Which branches are unfolded and which way trees grow. Kept while the app
-/// runs, so a tree looks as it was left.
+/// Which branches are unfolded. Kept while the app runs, so a tree looks as it
+/// was left.
 class TreeViewState {
-  const TreeViewState({
-    this.open = const {},
-    this.direction = TreeDirection.down,
-  });
+  const TreeViewState({this.open = const {}});
 
   final Set<String> open;
-  final TreeDirection direction;
 }

@@ -1,6 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../../core/utils/app_formats.dart';
 import '../../../../../core/theme/app_palette.dart';
 import '../../../../../generated/locale_keys.g.dart';
 
@@ -35,7 +35,7 @@ class QuietPill extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  context.plural(LocaleKeys.n_quiet_branches, count, name: 'n'),
+                  context.counted(LocaleKeys.n_quiet_branches, count),
                   style: theme.textTheme.labelMedium!.copyWith(
                     color: palette.navy,
                   ),

@@ -12,6 +12,7 @@ import 'features/goals/data/datasources/node_firestore_data_source.dart';
 import 'features/goals/data/datasources/sync_firestore_data_source.dart';
 import 'features/settings/data/datasources/appearance_prefs_data_source.dart';
 import 'features/settings/data/datasources/language_prefs_data_source.dart';
+import 'features/settings/data/datasources/region_prefs_data_source.dart';
 import 'firebase_options.dart';
 
 Future<void> main() => startGoalTree();
@@ -36,6 +37,7 @@ Future<void> startGoalTree({Future<void> Function()? connect}) async {
         sync: sync,
         appearance: AppearancePrefsDataSource(preferences),
         language: LanguagePrefsDataSource(preferences),
+        region: RegionPrefsDataSource(preferences),
       ),
     ),
   );

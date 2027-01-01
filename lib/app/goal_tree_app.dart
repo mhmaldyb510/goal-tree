@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/theme/app_palette.dart';
 import '../core/theme/app_theme.dart';
 import '../core/utils/app_locales.dart';
+import '../core/utils/region_format.dart';
+import '../core/widgets/region_scope.dart';
 import '../core/widgets/system_bars.dart';
 import '../features/goals/data/datasources/node_data_source.dart';
 import '../features/settings/data/datasources/appearance_data_source.dart';
@@ -16,7 +18,9 @@ import '../features/auth/data/datasources/auth_data_source.dart';
 import '../features/auth/presentation/cubits/auth_cubit.dart';
 import '../features/goals/data/datasources/sync_data_source.dart';
 import '../features/settings/data/datasources/language_data_source.dart';
+import '../features/settings/data/datasources/region_data_source.dart';
 import '../features/settings/presentation/cubits/language_cubit.dart';
+import '../features/settings/presentation/cubits/region_cubit.dart';
 import 'app_router.dart';
 import 'auth_refresh.dart';
 
@@ -28,6 +32,7 @@ class GoalTreeApp extends StatefulWidget {
     required this.sync,
     required this.appearance,
     required this.language,
+    required this.region,
   });
 
   final AuthDataSource auth;
@@ -37,6 +42,7 @@ class GoalTreeApp extends StatefulWidget {
   final SyncDataSource sync;
   final AppearanceDataSource appearance;
   final LanguageDataSource language;
+  final RegionDataSource region;
 
   @override
   State<GoalTreeApp> createState() => _GoalTreeAppState();
@@ -75,6 +81,7 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
           BlocProvider(create: (_) => AuthCubit(widget.auth)),
           BlocProvider(create: (_) => AppearanceCubit(widget.appearance)),
           BlocProvider(create: (_) => LanguageCubit(widget.language)),
+          BlocProvider(create: (_) => RegionCubit(widget.region)),
         ],
         child: BlocBuilder<AppearanceCubit, Appearance>(builder: _app),
       ),
@@ -82,6 +89,7 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
   }
 
   Widget _app(BuildContext context, Appearance appearance) {
+    final region = context.watch<RegionCubit>().state;
     final isArabic =
         context.locale.languageCode == AppLocales.arabic.languageCode;
     final isBlack =
@@ -101,18 +109,36 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
       ],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
-      theme: buildAppTheme(PaletteMode.light, isArabic: isArabic),
+      theme: buildAppTheme(
+        PaletteMode.light,
+        isArabic: isArabic,
+        seed: appearance.color,
+      ),
       darkTheme: buildAppTheme(
         isBlack ? PaletteMode.black : PaletteMode.dark,
         isArabic: isArabic,
+        seed: appearance.color,
       ),
       themeMode: switch (appearance.theme) {
         ThemeChoice.light => ThemeMode.light,
         ThemeChoice.dark || ThemeChoice.black => ThemeMode.dark,
         ThemeChoice.auto => ThemeMode.system,
       },
-      builder: (context, child) => SystemBars(child: child!),
+      builder: (context, child) => _formats(context, region, child!),
       routerConfig: _router,
+    );
+  }
+
+  /// The chosen formats, for the app and for the system's own time picker.
+  Widget _formats(BuildContext context, RegionFormat region, Widget child) {
+    final clock = region.clockFor(context.locale.languageCode);
+    return RegionScope(
+      format: region,
+      child: MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(alwaysUse24HourFormat: clock == ClockChoice.twentyFour),
+        child: SystemBars(child: child),
+      ),
     );
   }
 }

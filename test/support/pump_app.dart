@@ -16,6 +16,7 @@ import 'package:goal_tree/features/goals/data/datasources/sync_mock_data_source.
 import 'package:goal_tree/features/goals/presentation/widgets/goals/goals_header.dart';
 import 'package:goal_tree/features/settings/data/datasources/appearance_prefs_data_source.dart';
 import 'package:goal_tree/features/settings/data/datasources/language_prefs_data_source.dart';
+import 'package:goal_tree/features/settings/data/datasources/region_prefs_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 NodeMockDataSource sampleSource() =>
@@ -66,6 +67,7 @@ Future<void> pumpApp(
           sync: sync ?? SyncMockDataSource(),
           appearance: AppearancePrefsDataSource(stored),
           language: LanguagePrefsDataSource(stored),
+          region: RegionPrefsDataSource(stored),
         ),
       ),
     );

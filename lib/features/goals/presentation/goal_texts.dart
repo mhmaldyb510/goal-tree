@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../../../generated/locale_keys.g.dart';
 import '../data/models/goal_forest.dart';
 import '../data/models/goal_rules.dart';
+import '../../../core/utils/app_formats.dart';
 
 /// Sentences built from a goal's state.
 extension GoalTexts on BuildContext {
@@ -18,19 +19,16 @@ extension GoalTexts on BuildContext {
     );
   }
 
-  String number(int value) => '$value';
-
   /// What a goal's card warns about, if anything.
   String? quietWarning(GoalForest forest, String goalId) {
     final quiet = forest.stalledWarningOf(goalId);
     if (quiet == null) return null;
     final days = forest.quietDaysOf(quiet.id);
     return quiet.id == goalId
-        ? plural(LocaleKeys.quiet_for_n_days, days, name: 'n')
-        : plural(
+        ? counted(LocaleKeys.quiet_for_n_days, days)
+        : counted(
             LocaleKeys.title_quiet_for_n_days,
             days,
-            name: 'n',
             namedArgs: {'title': quiet.title},
           );
   }
