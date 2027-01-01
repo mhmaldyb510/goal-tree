@@ -1,7 +1,6 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** M5 is built; T20 waits for a real restart. T12 and T26 wait for a try on a real phone. Next to build
-is T22.
+**Current task:** M6 is built. T12, T20 and T26 wait for a try on a real phone. Next to build is T25.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
 rises from the steps up, and branches that go quiet are flagged.
@@ -21,7 +20,7 @@ rises from the steps up, and branches that go quiet are flagged.
 | M3 Main screens (mock data) | T08–T12 | 4 / 5 |
 | M4 Firebase and accounts | T13–T17 | 5 / 5 |
 | M5 Settings and reminders | T18–T21 | 3 / 4 |
-| M6 Mermaid files | T22–T24 | 0 / 3 |
+| M6 Mermaid files | T22–T24 | 3 / 3 |
 | M7 Release | T25–T27 | 0 / 3 |
 | Phase 2 (paid and server features) | P01–P09 | 0 / 9 |
 
@@ -146,14 +145,14 @@ ADB. Run the on-device tests with
   *Done when:* a test shows activity reschedules the alert.
 
 ### M6 Mermaid files
-- [ ] **T22 Read and write Mermaid.** Port `parseMmd` and `writeMmd`: flowcharts, mind maps, Markdown blocks,
+- [x] **T22 Read and write Mermaid.** Port `parseMmd` and `writeMmd`: flowcharts, mind maps, Markdown blocks,
   done marks, links, details kept in comments; turn loops and double parents into a tree and report it.
   *Done when:* export then import gives the same tree, and tests cover each input form.
-- [ ] **T23 Import and review.** `E2E` Choose a file or paste; review goals (keep separate or join as one), mark done
+- [x] **T23 Import and review.** `E2E` Choose a file or paste; review goals (keep separate or join as one), mark done
   steps, list what changed. Limits: 500 KB, 400 steps. The review screen accepts text from any source, because
   "Notes to tree" (P08) reuses it.
   *Done when:* the design's example imports correctly.
-- [ ] **T24 Export.** `E2E` All goals or one; with or without progress and details; preview, copy, save file.
+- [x] **T24 Export.** `E2E` All goals or one; with or without progress and details; preview, copy, save file.
   *Done when:* the saved file renders in a Mermaid viewer.
 
 ### M7 Release
@@ -272,3 +271,8 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2027-01-01 | T20 | The notifications plugin needs compile SDK 37 and core library desugaring. |
 | 2027-01-01 | T27 | Release key made; its fingerprints are in Firebase. Release builds use it when `android/key.properties` exists (never committed), else the debug key. |
 | 2027-01-01 | T27 | CI reads the key from the `RELEASE_KEYSTORE_BASE64` and `RELEASE_KEYSTORE_PASSWORD` secrets. A release is named after the version in `pubspec.yaml` and the run number. |
+| 2027-01-01 | T22 | Titles are limited to 140 characters, in the app too, so an export always comes back whole. Reading is checked against the design's own parser for 15 inputs (`test/fixtures/design_mermaid.json`). |
+| 2027-01-01 | T22, T24 | The writer escapes more than the design, so titles with done marks, percentages, Markdown, icon names or `$$` read back and draw as written. |
+| 2027-01-01 | T23 | Imported goals start with their reminder off, and an import can be undone. The file screen offers every file type, as Android knows none for `.mmd`. |
+| 2027-01-01 | T23, T24 | Saving and opening a file were run through Android 9's own screens. Newer Android versions and iOS have not been tried. |
+| 2027-01-01 | T24 | The file saved on the emulator and an export of awkward titles were drawn with Mermaid 11.17.2: every box, line and title as in the app. |
