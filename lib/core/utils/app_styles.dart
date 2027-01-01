@@ -46,6 +46,13 @@ abstract final class AppStyles {
 
 /// Variations on the base styles.
 extension AppTextVariants on TextTheme {
+  /// Mermaid text.
+  TextStyle get code => bodyMedium!.copyWith(
+    fontFamily: AppStyles.codeFamily,
+    fontSize: 13,
+    height: 1.5,
+  );
+
   /// Names, figures and links that stand out from body text.
   TextStyle get bodyStrong => bodyLarge!.copyWith(fontWeight: FontWeight.w600);
 

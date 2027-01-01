@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:goal_tree/features/mermaid/data/datasources/mermaid_file_mock_data_source.dart';
 import 'package:goal_tree/app/app_localization.dart';
 import 'package:goal_tree/app/goal_tree_app.dart';
 import 'package:goal_tree/core/utils/app_locales.dart';
@@ -69,6 +70,7 @@ void main() {
           region: RegionPrefsDataSource(preferences),
           notifications: NotificationLocalDataSource(),
           reminderPrefs: ReminderPrefsLocalDataSource(preferences),
+          files: MermaidFileMockDataSource(),
         ),
       ),
     );

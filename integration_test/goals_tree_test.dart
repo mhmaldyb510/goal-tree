@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:goal_tree/features/mermaid/data/datasources/mermaid_file_mock_data_source.dart';
 import 'package:goal_tree/app/app_localization.dart';
 import 'package:goal_tree/app/goal_tree_app.dart';
 import 'package:goal_tree/features/auth/data/datasources/auth_mock_data_source.dart';
@@ -49,6 +50,7 @@ void main() {
           reminderPrefs: ReminderPrefsLocalDataSource(
             await SharedPreferences.getInstance(),
           ),
+          files: MermaidFileMockDataSource(),
         ),
       ),
     );

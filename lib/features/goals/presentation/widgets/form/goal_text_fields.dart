@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/theme/app_palette.dart';
 import '../../../../../core/widgets/field_label.dart';
 import '../../../../../generated/locale_keys.g.dart';
+import '../../../data/models/goal_node.dart';
 
 /// Title, reason and description.
 class GoalTextFields extends StatelessWidget {
@@ -39,6 +41,8 @@ class GoalTextFields extends StatelessWidget {
             onChanged: onTitleChanged,
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.next,
+            // So that an export always comes back whole.
+            inputFormatters: [LengthLimitingTextInputFormatter(maxTitleLength)],
             decoration: InputDecoration(
               errorText: titleError,
               hintText: context.tr(

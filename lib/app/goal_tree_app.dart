@@ -10,6 +10,7 @@ import '../core/utils/region_format.dart';
 import '../core/widgets/region_scope.dart';
 import '../core/widgets/system_bars.dart';
 import '../features/goals/data/datasources/node_data_source.dart';
+import '../features/mermaid/data/datasources/mermaid_file_data_source.dart';
 import '../features/reminders/data/datasources/notification_data_source.dart';
 import '../features/reminders/data/datasources/reminder_prefs_data_source.dart';
 import '../features/reminders/data/repositories/reminder_repository.dart';
@@ -40,6 +41,7 @@ class GoalTreeApp extends StatefulWidget {
     required this.region,
     required this.notifications,
     required this.reminderPrefs,
+    required this.files,
   });
 
   final AuthDataSource auth;
@@ -52,6 +54,7 @@ class GoalTreeApp extends StatefulWidget {
   final RegionDataSource region;
   final NotificationDataSource notifications;
   final ReminderPrefsDataSource reminderPrefs;
+  final MermaidFileDataSource files;
 
   @override
   State<GoalTreeApp> createState() => _GoalTreeAppState();
@@ -97,6 +100,7 @@ class _GoalTreeAppState extends State<GoalTreeApp> {
         RepositoryProvider<AuthDataSource>.value(value: widget.auth),
         RepositoryProvider<SyncDataSource>.value(value: widget.sync),
         RepositoryProvider<ReminderRepository>.value(value: _reminders),
+        RepositoryProvider<MermaidFileDataSource>.value(value: widget.files),
       ],
       child: MultiBlocProvider(
         providers: [

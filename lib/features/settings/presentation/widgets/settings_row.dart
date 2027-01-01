@@ -8,12 +8,12 @@ class SettingsRow extends StatelessWidget {
   const SettingsRow({
     super.key,
     required this.title,
-    required this.value,
+    this.value,
     required this.onTap,
   });
 
   final String title;
-  final String value;
+  final String? value;
   final VoidCallback onTap;
 
   @override
@@ -32,10 +32,11 @@ class SettingsRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, style: theme.textTheme.bodyStrong),
-                  Text(
-                    value,
-                    style: theme.textTheme.bodyMedium!.copyWith(color: muted),
-                  ),
+                  if (value case final value?)
+                    Text(
+                      value,
+                      style: theme.textTheme.bodyMedium!.copyWith(color: muted),
+                    ),
                 ],
               ),
             ),

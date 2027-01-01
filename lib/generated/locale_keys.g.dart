@@ -586,4 +586,19 @@ abstract class LocaleKeys {
   static const language_spanish = 'language_spanish';
   static const language_french = 'language_french';
   static const google = 'google';
+  static const open_my_own_bakery = 'open_my_own_bakery';
+  static const learn_the_craft = 'learn_the_craft';
+  static const find_a_place = 'find_a_place';
+  static const save_for_the_first_year = 'save_for_the_first_year';
+  static const finish_a_pastry_course = 'finish_a_pastry_course';
+  static const sell_at_a_weekly_market = 'sell_at_a_weekly_market';
+  static const compare_three_locations = 'compare_three_locations';
+  static const sign_the_lease = 'sign_the_lease';
+  static const put_aside_money_each_month = 'put_aside_money_each_month';
+  static const learn_to_swim = 'learn_to_swim';
+  static const join_a_beginner_class = 'join_a_beginner_class';
+  static const swim_50_metres_without_stopping =
+      'swim_50_metres_without_stopping';
+  static const saved_file = 'saved_file';
+  static const the_file_could_not_be_saved = 'the_file_could_not_be_saved';
 }

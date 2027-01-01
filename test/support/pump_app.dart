@@ -20,6 +20,8 @@ import 'package:goal_tree/features/settings/data/datasources/region_prefs_data_s
 import 'package:goal_tree/features/reminders/data/datasources/notification_data_source.dart';
 import 'package:goal_tree/features/reminders/data/datasources/notification_mock_data_source.dart';
 import 'package:goal_tree/features/reminders/data/datasources/reminder_prefs_local_data_source.dart';
+import 'package:goal_tree/features/mermaid/data/datasources/mermaid_file_data_source.dart';
+import 'package:goal_tree/features/mermaid/data/datasources/mermaid_file_mock_data_source.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 NodeMockDataSource sampleSource() =>
@@ -47,6 +49,7 @@ Future<void> pumpApp(
   AuthDataSource? auth,
   SyncDataSource? sync,
   NotificationDataSource? notifications,
+  MermaidFileDataSource? files,
   Map<String, Object> preferences = const {},
   Size size = const Size(360, 780),
 }) async {
@@ -74,6 +77,7 @@ Future<void> pumpApp(
           region: RegionPrefsDataSource(stored),
           notifications: notifications ?? NotificationMockDataSource(),
           reminderPrefs: ReminderPrefsLocalDataSource(stored),
+          files: files ?? MermaidFileMockDataSource(),
         ),
       ),
     );
