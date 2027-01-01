@@ -1,6 +1,7 @@
 # GoalTree rebuild: spec and task tracker
 
-**Current task:** M4 is done. T12 and T26 wait for a try on a real phone. Next to build is T18. T01 stays open until the pull request.
+**Current task:** M5 is built; T20 waits for a real restart. T12 and T26 wait for a try on a real phone. Next to build
+is T22.
 
 GoalTree is a mobile app where each big goal is a tree: the goal, its sub-goals and small steps. Progress
 rises from the steps up, and branches that go quiet are flagged.
@@ -15,11 +16,11 @@ rises from the steps up, and branches that go quiet are flagged.
 
 | Milestone | Tasks | Done |
 |---|---|---|
-| M1 Foundation | T01–T04 | 3 / 4 |
+| M1 Foundation | T01–T04 | 4 / 4 |
 | M2 Data and logic | T05–T07 | 3 / 3 |
 | M3 Main screens (mock data) | T08–T12 | 4 / 5 |
 | M4 Firebase and accounts | T13–T17 | 5 / 5 |
-| M5 Settings and reminders | T18–T21 | 1 / 4 |
+| M5 Settings and reminders | T18–T21 | 3 / 4 |
 | M6 Mermaid files | T22–T24 | 0 / 3 |
 | M7 Release | T25–T27 | 0 / 3 |
 | Phase 2 (paid and server features) | P01–P09 | 0 / 9 |
@@ -72,11 +73,10 @@ ADB. Run the on-device tests with
 ## Phase 1 tasks
 
 ### M1 Foundation
-- [ ] **T01 Project setup.** `E2E` Remove the counter app. Create `lib/core/` and `lib/features/<feature>/{data,presentation}`.
+- [x] **T01 Project setup.** `E2E` Remove the counter app. Create `lib/core/` and `lib/features/<feature>/{data,presentation}`.
   Add base packages. Create `localization_generator.bat`. Add `flutter test` to CI.
   *Done when:* the app opens to an empty shell and CI passes on a pull request.
-  *Status:* the shell runs on the emulator and CI now runs the tests. The pull request waits until the app has a first working version.
-  Until then, run the CI steps locally (analyze, test, release build) after each milestone.
+  CI passed on pull request 11.
 - [x] **T02 Theme.** `E2E` Light, dark and black palettes generated from one chosen color (port `shades()` from the
   design). Fonts: Archivo Black and Alexandria for headings, JetBrains Mono for Mermaid text, system font for body.
   *Done when:* a test shows button and link text reach 4.5:1 contrast for all six colors in all three modes.
@@ -130,7 +130,7 @@ ADB. Run the on-device tests with
   *Done when:* after deletion, neither the account nor its data exists in Firebase.
 
 ### M5 Settings and reminders
-- [ ] **T18 Settings.** `E2E` Light, Dark, Black, Auto; six colors plus your own (hue, lightness, color code); tree
+- [x] **T18 Settings.** `E2E` Light, Dark, Black, Auto; six colors plus your own (hue, lightness, color code); tree
   direction; 12 or 24 hour clock; date order (English); digit style (Arabic).
   *Done when:* choices apply at once and survive a restart.
 - [x] **T19 Language screen.** `E2E` "Same as phone" plus four languages, with a sample date and time.
@@ -138,7 +138,9 @@ ADB. Run the on-device tests with
 - [ ] **T20 Reminders.** `E2E` Preview card; per goal: on/off, every day / weekdays / every Sunday, time; include my
   reason and a quote; master notification switch.
   *Done when:* a reminder fires on time with the app closed and after a phone restart.
-- [ ] **T21 Quiet branch alert.** `E2E` Local notification when a branch reaches 14 quiet days. Hide "Weekly look
+  Built. It fired on time with the app closed on the emulator, and the alarms came back by themselves after a
+  reinstall, which runs the same restore as a restart. A real restart is not yet tried.
+- [x] **T21 Quiet branch alert.** `E2E` Local notification when a branch reaches 14 quiet days. Hide "Weekly look
   back" and "Monthly email summary" until phase 2.
   *Done when:* a test shows activity reschedules the alert.
 
@@ -155,6 +157,7 @@ ADB. Run the on-device tests with
 
 ### M7 Release
 - [ ] **T25 Polish.** `E2E` Black theme, right to left, large text, screen readers, reduced motion, 48 px touch targets.
+  Known: in Arabic, a goal's English reason shows its full stop on the wrong side (seen on the reminder preview).
   *Done when:* every screen is checked against this list.
 - [ ] **T26 Branding.** `E2E` App name, icon and splash from the Logo board.
   Built and checked on an Android 9 emulator. Android 12 and later, and iOS, have not been run.
@@ -219,6 +222,9 @@ Appearance and language settings are stored on the phone, so they work before si
 - **Up next:** for each goal, the first step partly done; otherwise the first step not done. Paused steps are skipped.
 - **Goal card warning:** the goal if stalled, otherwise its first stalled direct child.
 - **New goal reminder:** on, every day, 09:00. **Imported goal:** off.
+- **Weekdays** are Monday to Friday. Finished and paused goals are not reminded of.
+- **Quiet alert:** at 10:00 on the day a branch reaches 14 quiet days. A branch above it that gets there the same
+  day speaks for it. A branch that is already quiet gets no alert.
 
 ### Plus and AI rules (phase 2)
 - Free: 3 AI divisions. Plus: 100 AI requests a month, and all AI features.
@@ -255,3 +261,9 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2027-01-01 | T14 | Left to try: airplane mode on a phone, then look on a second device. So far "offline" was the sync switch. |
 | 2027-01-01 | T16 | Accepted by the owner, who signed in with Google on the emulator. Not yet tried on a real phone. |
 | 2027-01-01 | T14 | Accepted by the owner without the airplane-mode try; queued changes were checked with the sync switch. |
+| 2027-01-01 | T01 | CI passed on pull request 11 (18 minutes). |
+| 2027-01-01 | T18 | Done. The Account row and Mermaid rows are as before: Mermaid arrives with M6. |
+| 2027-01-01 | T20, T21 | Reminders are on the minute only where the phone allows exact alarms. Android 14 and later do not by default, so they may be a few minutes late there. |
+| 2027-01-01 | T20, T21 | To check a reminder with the app closed: `flutter build apk --release -t tool/main_reminder_check.dart`, install, open, close. |
+| 2027-01-01 | T21 | The alert was seen waiting on the phone for its date, not seen arriving: that takes 14 days. Tests show activity moves it. |
+| 2027-01-01 | T20 | The notifications plugin needs compile SDK 37 and core library desugaring. |

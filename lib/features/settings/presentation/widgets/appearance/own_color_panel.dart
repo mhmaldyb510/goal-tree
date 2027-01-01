@@ -1,14 +1,14 @@
 import 'dart:math' as math;
 
-import 'package:easy_localization/easy_localization.dart' hide TextDirection;
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/theme/app_palette.dart';
 import '../../../../../core/utils/color_math.dart';
-import '../../../../../core/widgets/field_label.dart';
 import '../../../../../generated/locale_keys.g.dart';
 import '../../cubits/appearance_cubit.dart';
+import 'color_code_field.dart';
 import 'gradient_slider.dart';
 
 /// Hue, lightness and a color code for a color of one's own.
@@ -116,23 +116,7 @@ class _OwnColorPanelState extends State<OwnColorPanel> {
           max: _lightest,
           onChanged: (lightness) => _slide(lightness: lightness),
         ),
-        FieldLabel(
-          context.tr(LocaleKeys.color_code),
-          child: TextField(
-            controller: _code,
-            textDirection: TextDirection.ltr,
-            autocorrect: false,
-            enableSuggestions: false,
-            maxLength: 9,
-            onChanged: _type,
-            decoration: InputDecoration(
-              counterText: '',
-              errorText: _isBad
-                  ? context.tr(LocaleKeys.use_a_code_like_2563eb)
-                  : null,
-            ),
-          ),
-        ),
+        ColorCodeField(controller: _code, isBad: _isBad, onChanged: _type),
         if (shifted)
           Padding(
             padding: const EdgeInsets.only(top: 8),

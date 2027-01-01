@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:goal_tree/features/auth/presentation/screens/account_screen.dart';
 import 'package:goal_tree/features/auth/presentation/screens/sign_in_screen.dart';
@@ -86,6 +87,20 @@ void main() {
     }
 
     Future<void> press(String label) => tap(find.text(label));
+
+    /// For a row further down the settings list than is built yet.
+    Future<void> pressBelow(String label) async {
+      await tester.scrollUntilVisible(
+        find.text(label),
+        150,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await press(label);
+    }
+
+    Future<int> reminders() async =>
+        (await FlutterLocalNotificationsPlugin().pendingNotificationRequests())
+            .length;
     final fields = find.byType(TextField);
 
     Future<void> addGoal(String title) async {
@@ -119,6 +134,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(await _serverTitles(uid), ['Learn to sail']);
+    // A new goal is reminded of, and its quiet alert planned.
+    for (var i = 0; i < 50; i++) {
+      if (await reminders() >= 2) break;
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(await reminders(), 2);
 
     // Another device writes, and it arrives here.
     final now = DateTime.now().toUtc().toIso8601String();
@@ -204,7 +225,7 @@ void main() {
 
     // Arabic, then back to the phone's language.
     await press('Settings');
-    await press('Language');
+    await pressBelow('Language');
     await see('Dates and times');
     await press('العربية');
     await see('هكذا ستظهر التواريخ والأوقات');
@@ -217,13 +238,18 @@ void main() {
     await see('Written offline');
     await shot('m4_08c_goals_arabic');
     await press('الإعدادات');
-    await press('اللغة');
+    await pressBelow('اللغة');
     await press('مثل لغة الهاتف');
     await see('Dates and times');
     await tap(find.byType(IconButton).first);
-    await see('Language');
+    await see('Language and region');
 
     // Deleting removes the goals and the account.
+    await tester.scrollUntilVisible(
+      find.text('Account'),
+      -150,
+      scrollable: find.byType(Scrollable).first,
+    );
     await press('Account');
     await see(AccountScreen);
     await press('Delete account');
@@ -237,6 +263,7 @@ void main() {
     await shot('m4_10_deleted');
 
     expect(await _serverTitles(uid), isEmpty);
+    expect(await reminders(), 0);
     await tester.enterText(fields.first, email);
     await tester.enterText(fields.last, password);
     await press('Sign in');
