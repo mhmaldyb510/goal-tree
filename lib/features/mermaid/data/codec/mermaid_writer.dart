@@ -105,12 +105,14 @@ String _escape(String text) => text.replaceAllMapped(_special, (match) {
   };
 });
 
-/// Also keeps a title from being read as a percentage, a done mark or
-/// Markdown.
+/// Also keeps a title from being read as a percentage, a done mark, Markdown,
+/// an icon or a formula.
 String _escapeTitle(String title) => _escape(title)
     .replaceAll('%', '#37;')
     .replaceAll('**', '#42;#42;')
     .replaceAll('`', '#96;')
+    .replaceAll(':fa-', '#58;fa-')
+    .replaceAll(r'$$', '#36;#36;')
     .replaceFirstMapped(_leadingMark, (mark) => '#${mark[0]!.codeUnitAt(0)};');
 
 String _look(String style, MermaidColors colors) {

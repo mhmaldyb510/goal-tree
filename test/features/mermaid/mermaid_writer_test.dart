@@ -159,6 +159,8 @@ graph LR
       'Emoji 🎯 goal',
       'graph TD --> not a header',
       '%%{init}%% --- end',
+      'fa:fa-car drive',
+      r'Save $$ now and $$$ later',
     ];
     final nodes = [
       node(
@@ -188,6 +190,9 @@ graph LR
 
     final text = write(nodes);
 
+    // Mermaid would draw the first as an icon and the second as a formula.
+    expect(text, isNot(contains(':fa-')));
+    expect(text, isNot(contains(r'$$')));
     expect(shape(readBack(text)), shape(nodes));
     // And once more, so nothing is escaped twice.
     expect(write(readBack(text)), text);
