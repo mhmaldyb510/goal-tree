@@ -1,0 +1,1161 @@
+{
+ "example": {
+  "text": "graph TD\n  A[Open my own bakery] --> B[Learn the craft]\n  A --> C[Find a place]\n  A --> M[Save for the first year]\n  B --> D[Finish a pastry course]:::done\n  B --> E[\"Sell at a weekly market (50%)\"]\n  C --> F[Compare three locations]\n  C --> G[Sign the lease]\n  M --> G\n  M --> H[Put aside money each month]\n\ngraph TD\n  A[Learn to swim] --> B[\"[x] Join a beginner class\"]\n  A --> C[\"[ ] Swim 50 metres without stopping\"]",
+  "name": "",
+  "headers": 2,
+  "marks": 4,
+  "issues": 1,
+  "roots": [
+   "Open my own bakery",
+   "Learn to swim"
+  ],
+  "nodes": [
+   {
+    "title": "Open my own bakery",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Learn the craft",
+    "parent": "Open my own bakery",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Finish a pastry course",
+    "parent": "Learn the craft",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Sell at a weekly market",
+    "parent": "Learn the craft",
+    "progress": 50,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Find a place",
+    "parent": "Open my own bakery",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Compare three locations",
+    "parent": "Find a place",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Sign the lease",
+    "parent": "Find a place",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "Also part of “Save for the first year”.",
+    "links": []
+   },
+   {
+    "title": "Save for the first year",
+    "parent": "Open my own bakery",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Put aside money each month",
+    "parent": "Save for the first year",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Learn to swim",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Join a beginner class",
+    "parent": "Learn to swim",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Swim 50 metres without stopping",
+    "parent": "Learn to swim",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "chains": {
+  "text": "flowchart LR\n  a --> b --> c\n  a --- d & e -.-> f\n  d ==> g; e --x h\n  h -- because --> i\n  i -->|so that| j\n  j -. maybe .-> k",
+  "name": "",
+  "headers": 1,
+  "marks": 0,
+  "issues": 1,
+  "roots": [
+   "a"
+  ],
+  "nodes": [
+   {
+    "title": "a",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "b",
+    "parent": "a",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "c",
+    "parent": "b",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "d",
+    "parent": "a",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "f",
+    "parent": "d",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "Also part of “e”.",
+    "links": []
+   },
+   {
+    "title": "g",
+    "parent": "d",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "e",
+    "parent": "a",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "h",
+    "parent": "e",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "i",
+    "parent": "h",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "because",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "j",
+    "parent": "i",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "so that",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "k",
+    "parent": "j",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "maybe",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "shapes": {
+  "text": "graph TD\n  r((Root)) --> a([Stadium])\n  r --> b[[Sub]]\n  r --> c[(Data)]\n  r --> d{{Hex}}\n  r --> e[/Slant/]\n  r --> f{Choice}\n  r --> g>Flag]\n  r --> h(((Ring)))\n  r --> i@{ shape: rect, label: \"New style\" }\n  r --> j[\"Quoted ] bracket; and semicolon\"]\n  r --> k-1.2:x",
+  "name": "",
+  "headers": 1,
+  "marks": 0,
+  "issues": 0,
+  "roots": [
+   "Root"
+  ],
+  "nodes": [
+   {
+    "title": "Root",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Stadium",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Sub",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Data",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Hex",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Slant",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Choice",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Flag",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Ring",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "New style",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Quoted ] bracket; and semicolon",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "k-1.2:x",
+    "parent": "Root",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "headerless": {
+  "text": "a[Alone] --> b[Child]\n  b --> c",
+  "name": "",
+  "headers": 1,
+  "marks": 0,
+  "issues": 0,
+  "roots": [
+   "Alone"
+  ],
+  "nodes": [
+   {
+    "title": "Alone",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Child",
+    "parent": "Alone",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "c",
+    "parent": "Child",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "markdown": {
+  "text": "# Plan\n\nText --> not a chart\n\n```mermaid\n---\ntitle: \"My plan\"\n---\n%%{init: {\"theme\":\"dark\"}}%%\nflowchart TD\n  A[One] --> B[Two]\n```\n\n~~~mermaid\ngraph TD\n  C[Three]\n~~~\n",
+  "name": "My plan",
+  "headers": 2,
+  "marks": 0,
+  "issues": 0,
+  "roots": [
+   "One",
+   "Three"
+  ],
+  "nodes": [
+   {
+    "title": "One",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Two",
+    "parent": "One",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Three",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "mindmap": {
+  "text": "mindmap\n  root((Move abroad))\n    Language\n      [x] Book a test\n      ::icon(fa fa-book)\n      Practice (40%)\n    Money\n    :::done\n      Save: 25%\n    (Visa)",
+  "name": "",
+  "headers": 1,
+  "marks": 4,
+  "issues": 1,
+  "roots": [
+   "Move abroad"
+  ],
+  "nodes": [
+   {
+    "title": "Move abroad",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Language",
+    "parent": "Move abroad",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Book a test",
+    "parent": "Language",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Practice",
+    "parent": "Language",
+    "progress": 40,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Money",
+    "parent": "Move abroad",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Save",
+    "parent": "Money",
+    "progress": 25,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Visa",
+    "parent": "Move abroad",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "marks": {
+  "text": "graph TD\n  r[Marks] --> a[\"[x] Done box\"]\n  r --> b[\"[ ] Open box\"]\n  r --> c[✅ Tick]\n  r --> d[☐ Empty]\n  r --> e[Half - 50%]\n  r --> f[\"Much (150%)\"]\n  r --> g[By class]:::in-progress\n  r --> h[Listed]\n  r --> i[50%]\n  class h done\n  classDef done fill:#fff\n  style a fill:#000",
+  "name": "",
+  "headers": 1,
+  "marks": 8,
+  "issues": 0,
+  "roots": [
+   "Marks"
+  ],
+  "nodes": [
+   {
+    "title": "Marks",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Done box",
+    "parent": "Marks",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Open box",
+    "parent": "Marks",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Tick",
+    "parent": "Marks",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Empty",
+    "parent": "Marks",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Half",
+    "parent": "Marks",
+    "progress": 50,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Much",
+    "parent": "Marks",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "By class",
+    "parent": "Marks",
+    "progress": 50,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Listed",
+    "parent": "Marks",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "50%",
+    "parent": "Marks",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "groups": {
+  "text": "graph TD\n  subgraph s1 [First group]\n    a[A] --> b[B]\n    c[C]\n  end\n  subgraph Loose words\n    d[D]\n    subgraph inner\n      e[E]\n    end\n  end\n  subgraph empty\n  end\n  top[Top] --> s1",
+  "name": "",
+  "headers": 1,
+  "marks": 0,
+  "issues": 0,
+  "roots": [
+   "Loose words",
+   "Top"
+  ],
+  "nodes": [
+   {
+    "title": "Loose words",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "D",
+    "parent": "Loose words",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "inner",
+    "parent": "Loose words",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "E",
+    "parent": "inner",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Top",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "First group",
+    "parent": "Top",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "A",
+    "parent": "First group",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "B",
+    "parent": "A",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "C",
+    "parent": "First group",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "tangle": {
+  "text": "graph TD\n  a[A] --> b[B]\n  b --> c[C]\n  c --> a\n  d[D] --> c\n  e[E] --> e\n  a --> b",
+  "name": "",
+  "headers": 1,
+  "marks": 0,
+  "issues": 3,
+  "roots": [
+   "A",
+   "D",
+   "E"
+  ],
+  "nodes": [
+   {
+    "title": "A",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "B",
+    "parent": "A",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "C",
+    "parent": "B",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "Also part of “D”.",
+    "links": []
+   },
+   {
+    "title": "D",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "E",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "finished": {
+  "text": "graph TD\n  p[Parent]:::done --> q[Child]\n  q --> r[Leaf]\n  s[Other]:::done --> t[\"Open (10%)\"]\n  s --> u[Quiet]",
+  "name": "",
+  "headers": 1,
+  "marks": 3,
+  "issues": 1,
+  "roots": [
+   "Parent",
+   "Other"
+  ],
+  "nodes": [
+   {
+    "title": "Parent",
+    "parent": null,
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Child",
+    "parent": "Parent",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Leaf",
+    "parent": "Child",
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Other",
+    "parent": null,
+    "progress": 100,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Open",
+    "parent": "Other",
+    "progress": 10,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Quiet",
+    "parent": "Other",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "details": {
+  "text": "graph LR\n  n1([\"Goal\"]) --> n2(\"Step\")\n  click n2 \"https://www.example.com/a?b=1#c\" \"A #quot;link#quot;\"\n  click n2 href \"http://example.org/page\"\n  click n1 call x()\n  %% @n1 why=\"Because#10;two lines\" priority=high\n  %% @n2 progress=35 due=2027-03-09 desc=\"Say #lt;b#gt; #35;1\" notes=\"x & y\"",
+  "name": "",
+  "headers": 1,
+  "marks": 1,
+  "issues": 0,
+  "roots": [
+   "Goal"
+  ],
+  "nodes": [
+   {
+    "title": "Goal",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "high",
+    "description": "",
+    "why": "Because\ntwo lines",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Step",
+    "parent": "Goal",
+    "progress": 35,
+    "due": "2027-03-09",
+    "priority": "medium",
+    "description": "Say <b> #1",
+    "why": "",
+    "notes": "x & y",
+    "links": [
+     [
+      "A \"link\"",
+      "https://www.example.com/a?b=1#c"
+     ],
+     [
+      "example.org/page",
+      "http://example.org/page"
+     ]
+    ]
+   }
+  ]
+ },
+ "skipped": {
+  "text": "sequenceDiagram\n  A->>B: hi\n\ngraph TD\n  a[A] --> b[B]\n  what is this\n  b --> \n\ngantt\n  title x\n  a --> b",
+  "name": "",
+  "headers": 1,
+  "marks": 0,
+  "issues": 3,
+  "roots": [
+   "A",
+   "what"
+  ],
+  "nodes": [
+   {
+    "title": "A",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "B",
+    "parent": "A",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "what",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "multiline": {
+  "text": "graph TD\n  a[\"Line one\n  line two\"] --> b[\"`**Bold** md`\"]\n  b --> c[Break<br/>here]\n  c ~~~ d[Hidden]\n  c e1@--> f[Named edge]",
+  "name": "",
+  "headers": 1,
+  "marks": 0,
+  "issues": 0,
+  "roots": [
+   "Line one line two",
+   "Hidden"
+  ],
+  "nodes": [
+   {
+    "title": "Line one line two",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Bold md",
+    "parent": "Line one line two",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Break here",
+    "parent": "Bold md",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Named edge",
+    "parent": "Break here",
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   },
+   {
+    "title": "Hidden",
+    "parent": null,
+    "progress": 0,
+    "due": "",
+    "priority": "medium",
+    "description": "",
+    "why": "",
+    "notes": "",
+    "links": []
+   }
+  ]
+ },
+ "onlyOther": {
+  "text": "pie\n  \"a\": 1",
+  "name": "",
+  "headers": 0,
+  "marks": 0,
+  "issues": 1,
+  "roots": [],
+  "nodes": []
+ },
+ "nothing": {
+  "text": "hello world",
+  "name": "",
+  "headers": 0,
+  "marks": 0,
+  "issues": 0,
+  "roots": [],
+  "nodes": []
+ }
+}

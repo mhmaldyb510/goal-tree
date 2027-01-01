@@ -161,4 +161,79 @@ void main() {
     await expectLater(repository.watchForest(), emitsError(isStateError));
     await expectLater(repository.create(title: 'Swim'), throwsStateError);
   });
+
+  group('adding trees from a file', () {
+    final read = [
+      GoalNode(
+        id: 's0:a',
+        title: 'Swim',
+        why: 'Health',
+        createdAt: _now,
+        lastActivityAt: _now,
+      ),
+      GoalNode(
+        id: 's0:b',
+        parentId: 's0:a',
+        title: 'Class',
+        createdAt: _now,
+        lastActivityAt: _now,
+        progress: 100,
+      ),
+      GoalNode(
+        id: 's0:c',
+        parentId: 's0:a',
+        title: 'Lengths',
+        createdAt: _now,
+        lastActivityAt: _now,
+      ),
+      GoalNode(
+        id: 's1:d',
+        title: 'Bake',
+        createdAt: _now,
+        lastActivityAt: _now,
+      ),
+    ];
+
+    test('gives new ids, keeps the shape and leaves reminders off', () async {
+      final (repository, _) = _repository(nodes: []);
+
+      final added = await repository.addTrees(read);
+      final forest = await repository.getForest();
+
+      expect([for (final g in forest.goals) g.title], ['Swim', 'Bake']);
+      final swim = forest.goals.first;
+      expect(
+        [for (final n in forest.childrenOf(swim.id)) n.title],
+        ['Class', 'Lengths'],
+      );
+      expect(swim.why, 'Health');
+      expect(forest.goals.map((g) => g.reminder!.enabled), [false, false]);
+      expect(forest.childrenOf(swim.id).first.reminder, isNull);
+      expect(_ids(added).toSet().intersection(_ids(read).toSet()), isEmpty);
+    });
+
+    test('can join them as steps of one new goal', () async {
+      final (repository, _) = _repository(nodes: []);
+
+      await repository.addTrees(read, joinAs: ' Next year ');
+      final forest = await repository.getForest();
+
+      final top = forest.goals.single;
+      expect(top.title, 'Next year');
+      expect(top.reminder!.enabled, isFalse);
+      final under = forest.childrenOf(top.id);
+      expect([for (final n in under) n.title], ['Swim', 'Bake']);
+      expect(under.map((n) => n.reminder), [null, null]);
+    });
+
+    test('can be taken back, leaving the rest', () async {
+      final (repository, _) = _repository();
+      final before = _ids((await repository.getForest()).goals);
+
+      final added = await repository.addTrees(read);
+      await repository.discard(added);
+
+      expect(_ids((await repository.getForest()).goals), before);
+    });
+  });
 }

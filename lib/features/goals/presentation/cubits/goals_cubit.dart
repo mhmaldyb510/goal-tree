@@ -58,6 +58,12 @@ class GoalsCubit extends Cubit<GoalsState> {
 
   Future<void> restore(List<GoalNode> nodes) => _repository.restore(nodes);
 
+  /// Adds trees read from a file. Returns what was added, for Undo.
+  Future<List<GoalNode>> addTrees(List<GoalNode> nodes, {String? joinAs}) =>
+      _repository.addTrees(nodes, joinAs: joinAs);
+
+  Future<void> discard(List<GoalNode> nodes) => _repository.discard(nodes);
+
   @override
   Future<void> close() {
     _watching?.cancel();

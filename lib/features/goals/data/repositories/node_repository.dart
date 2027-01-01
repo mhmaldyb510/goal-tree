@@ -55,6 +55,45 @@ class NodeRepository {
     return node;
   }
 
+  /// Adds whole trees, such as those read from a file. [nodes] come under
+  /// temporary ids, parents before their steps. With [joinAs], their goals
+  /// become steps of one new goal of that name. Returns what was added.
+  Future<List<GoalNode>> addTrees(
+    List<GoalNode> nodes, {
+    String? joinAs,
+  }) async {
+    final now = _now();
+    // Reminders are off, so that a large file does not set off many at once.
+    const quiet = NodeReminder(enabled: false);
+    final top = joinAs == null
+        ? null
+        : GoalNode(
+            id: _source.newId(),
+            title: joinAs.trim(),
+            createdAt: now,
+            lastActivityAt: now,
+            reminder: quiet,
+          );
+    final ids = {for (final node in nodes) node.id: _source.newId()};
+    final added = [
+      ?top,
+      for (final (index, node) in nodes.indexed)
+        node.movedTo(
+          id: ids[node.id]!,
+          parentId: node.parentId == null ? top?.id : ids[node.parentId],
+          // One apart, which keeps steps in the order they came.
+          at: now.add(Duration(microseconds: index + 1)),
+          reminder: node.parentId == null && top == null ? quiet : null,
+        ),
+    ];
+    await _source.save(added);
+    return added;
+  }
+
+  /// Takes back what [addTrees] added.
+  Future<void> discard(List<GoalNode> nodes) =>
+      _source.delete([for (final node in nodes) node.id]);
+
   /// Changes a node, which counts as activity. The change is applied to what
   /// is stored now, so it cannot undo an edit made in the meantime.
   Future<void> edit(String id, GoalNode Function(GoalNode) change) async {
