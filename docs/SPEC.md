@@ -53,6 +53,7 @@ None right now.
 | U2 | If iOS: Apple Developer account and a Mac or cloud build. | T16 |
 | U3 | Play Console account, privacy policy page, account deletion request page. | T27 |
 | U4 | Phase 2: Blaze plan, AI provider account, RevenueCat, store subscription products. | P01 |
+| U5 | Back up the release key (kept outside the repository). Without it, no update can install over an old one. | T27 |
 
 ## Rules for every task
 `AGENTS.md` applies. In short: data + presentation layers (no domain layer), Cubits with sealed states, one
@@ -165,6 +166,8 @@ ADB. Run the on-device tests with
 - [ ] **T27 Store readiness.** `E2E` Release signing (not debug keys), App Check, privacy policy and account deletion
   links (needs U3).
   *Done when:* a signed release build installs and passes a full run-through.
+  *Status:* release signing is set up. Every merge into `main` publishes a GitHub release with signed APKs
+  (`.github/workflows/release.yml`).
 
 ---
 
@@ -267,3 +270,5 @@ Appearance and language settings are stored on the phone, so they work before si
 | 2027-01-01 | T20, T21 | To check a reminder with the app closed: `flutter build apk --release -t tool/main_reminder_check.dart`, install, open, close. |
 | 2027-01-01 | T21 | The alert was seen waiting on the phone for its date, not seen arriving: that takes 14 days. Tests show activity moves it. |
 | 2027-01-01 | T20 | The notifications plugin needs compile SDK 37 and core library desugaring. |
+| 2027-01-01 | T27 | Release key made; its fingerprints are in Firebase. Release builds use it when `android/key.properties` exists (never committed), else the debug key. |
+| 2027-01-01 | T27 | CI reads the key from the `RELEASE_KEYSTORE_BASE64` and `RELEASE_KEYSTORE_PASSWORD` secrets. A release is named after the version in `pubspec.yaml` and the run number. |

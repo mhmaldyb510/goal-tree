@@ -1,0 +1,137 @@
+name: Release
+
+# Publishes a GitHub release with signed APKs after every merge into main.
+# A pull request that changes this file builds and signs them too, but
+# publishes nothing.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/release.yml'
+
+permissions:
+  contents: write
+
+# One release at a time, and a run in progress is left to finish.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # The Android release checks need Java 21 to read the Firebase plugins.
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Flutter SDK
+        uses: actions/cache@v4
+        with:
+          path: ~/.flutter-sdk
+          key: ${{ runner.os }}-flutter-stable
+
+      - name: Set up Flutter
+        run: |
+          if [ ! -d "$HOME/.flutter-sdk" ]; then
+            git clone https://github.com/flutter/flutter.git -b stable "$HOME/.flutter-sdk"
+          else
+            "$HOME/.flutter-sdk/bin/flutter" upgrade --force
+          fi
+          echo "$HOME/.flutter-sdk/bin" >> "$GITHUB_PATH"
+          "$HOME/.flutter-sdk/bin/flutter" --version
+
+      - name: Cache Pub dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run code analysis
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Write the signing key
+        env:
+          KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Set the RELEASE_KEYSTORE_BASE64 and RELEASE_KEYSTORE_PASSWORD secrets."
+            exit 1
+          fi
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/release.jks"
+            echo "storePassword=$PASSWORD"
+            echo "keyAlias=goaltree"
+            echo "keyPassword=$PASSWORD"
+          } > android/key.properties
+
+      # The run number keeps each release newer than the last, so that a phone
+      # installs it over the one before.
+      - name: Build release APKs
+        run: flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
+
+      # An APK signed with a throwaway key could never be updated.
+      - name: Check the signature
+        run: |
+          signer=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            certificate=$("$signer" verify --print-certs "$apk")
+            echo "$apk"
+            echo "$certificate"
+            if ! echo "$certificate" | grep -q "CN=GoalTree"; then
+              echo "::error::$apk is not signed with the release key."
+              exit 1
+            fi
+          done
+
+      - name: Publish the release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+          mkdir dist
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "dist/goaltree-$version-$abi.apk"
+          done
+          gh release create "v$version-$GITHUB_RUN_NUMBER" dist/*.apk \
+            --target "$GITHUB_SHA" \
+            --title "GoalTree $version (build $GITHUB_RUN_NUMBER)" \
+            --notes "Most phones need the arm64-v8a file; older 32-bit phones need armeabi-v7a." \
+            --generate-notes
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/release.jks"
