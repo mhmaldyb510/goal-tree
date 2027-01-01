@@ -3,6 +3,9 @@ import 'node_reminder.dart';
 
 enum NodePriority { low, medium, high }
 
+/// The longest title, typed or read from a file.
+const maxTitleLength = 140;
+
 /// A goal or one of its steps. A goal is a node without a parent.
 class GoalNode {
   const GoalNode({
@@ -48,6 +51,29 @@ class GoalNode {
   final NodeReminder? reminder;
 
   bool get isGoal => parentId == null;
+
+  /// The same goal or step in another place, as when a file is added.
+  GoalNode movedTo({
+    required String id,
+    required String? parentId,
+    required DateTime at,
+    NodeReminder? reminder,
+  }) => GoalNode(
+    id: id,
+    parentId: parentId,
+    createdAt: at,
+    lastActivityAt: at,
+    title: title,
+    progress: progress,
+    deadline: deadline,
+    priority: priority,
+    description: description,
+    notes: notes,
+    why: why,
+    links: links,
+    paused: paused,
+    reminder: reminder,
+  );
 
   /// [deadline] and [reminder] take a function, so they can be set to null.
   GoalNode copyWith({
